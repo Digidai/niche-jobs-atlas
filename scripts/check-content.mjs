@@ -32,6 +32,7 @@ const warnings = [];
 const seen = new Map();
 
 const files = (await readdir(DIR)).filter((name) => name.endsWith('.md')).sort();
+const validSlugs = new Set(files.map((name) => name.replace(/\.md$/, '').replace(/^\d+-/, '')));
 
 for (const file of files) {
   const raw = await readFile(join(DIR, file), 'utf8');
@@ -43,6 +44,17 @@ for (const file of files) {
   const [, front, body] = match;
   const no = Number(front.match(/^no:\s*(\d+)/m)?.[1]);
   const prefix = Number(file.slice(0, 3));
+  const hook = front.match(/^hook:\s*(.+)$/m)?.[1]?.trim().replace(/^['"]|['"]$/g, '') ?? '';
+  if ([...hook].length > 40) errors.push(`${file}：hook 超过 40 字（当前 ${[...hook].length} 字）`);
+
+  const relatedMatch = front.match(/^related:\s*\[(.*)\]\s*$/m);
+  if (relatedMatch && relatedMatch[1].trim()) {
+    const currentSlug = file.replace(/\.md$/, '').replace(/^\d+-/, '');
+    for (const item of relatedMatch[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean)) {
+      if (item === currentSlug) errors.push(`${file}：related 不能指向自己（${item}）`);
+      else if (!validSlugs.has(item)) errors.push(`${file}：related 里的条目不存在（${item}）`);
+    }
+  }
 
   if (!/^\d{3}-[a-z0-9-]+\.md$/.test(file)) errors.push(`${file}：文件名应为“三位编号-英文短名.md”`);
   if (no !== prefix) errors.push(`${file}：文件名编号 ${prefix} 与 frontmatter 里的 no: ${no} 不一致`);
@@ -77,6 +89,16 @@ for (const file of files) {
 
 for (let n = 1; n <= files.length; n += 1) {
   if (!seen.has(n)) errors.push(`编号 ${n} 缺失：编号应该从 1 连续排下去`);
+}
+
+if (existsSync(PLATES)) {
+  const plateFiles = (await readdir(PLATES)).filter((name) => name.endsWith('.svg')).sort();
+  for (const svgFile of plateFiles) {
+    const svgRaw = await readFile(join(PLATES, svgFile), 'utf8');
+    if (/[^\x00-\x7f]/.test(svgRaw)) {
+      errors.push(`src/plates/${svgFile}：包含非 ASCII 字符（中文说明请放在 src/data/plates.ts）`);
+    }
+  }
 }
 
 for (const item of warnings) console.log(`提醒  ${item}`);

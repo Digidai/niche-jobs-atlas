@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- mountain ridges and distant watchtower -->
+  <path d="M20 184q46-54 88-58 46 4 98 38 56-24 174-10" stroke-width="1.8" />
+  <path d="M76 128l6-54h48l6 54z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M80 74v-8h10v8h10v-8h12v8h10v-8h10v8" stroke-width="2" />
+  <path d="M94 112v-16a6 6 0 0 1 12 0v16M110 112v-16a6 6 0 0 1 12 0v16" stroke-width="1.8" />
+  <!-- blinking patrol beacon atop watchtower -->
+  <circle cx="106" cy="54" r="4" fill="var(--accent, #c63d27)" stroke="none" />
+  <g class="a-blink" style="--d:1.8s;--min:.15" stroke="var(--accent, #c63d27)" stroke-width="2">
+    <path d="M106 40v6M92 54h6M114 54h6M96 44l4 4M116 44l-4 4" />
+  </g>
+  <!-- winding wall and weathered foreground battlements -->
+  <path d="M136 112q36 10 68 38M136 126q32 10 56 34" stroke-width="2" />
+  <path d="M24 266v-64h32v18h28v-18h34l10 14 14-6 8-8h40v-18h42v18h36v-18h42v18h36v-18h30v82z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M44 232h48M160 222h64M276 236h58" stroke-width="1.5" />
+  <!-- patrol pack, logbook, and litter sack resting by parapet -->
+  <path d="M156 266q-6-26 10-42l18-4 14 6q12 16 6 40z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M170 220h22" stroke-width="2.5" />
+  <rect x="212" y="192" width="54" height="74" rx="10" fill="var(--tint, #e2cf9f)" />
+  <path d="M212 218h54M226 218v18M252 218v18" stroke-width="2" />
+  <rect x="233" y="200" width="12" height="10" fill="var(--accent, #c63d27)" stroke="none" />
+  <path d="M280 232l42-6 8 36-42 6z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M290 242h24M292 252h20M338 226l-10 38" stroke-width="1.8" />
+  <!-- mountain birds gliding across the sky -->
+  <g class="a-drift" style="--d:5.5s;--x:14px" stroke-width="2">
+    <path d="M246 66q9-9 16 0 7-9 16 0" />
+    <path d="M288 50q7-7 13 0 6-7 13 0" />
+  </g>
+</svg>

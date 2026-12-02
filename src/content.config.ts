@@ -27,6 +27,8 @@ const jobs = defineCollection({
     order: z.enum(ORDER_KEYS),
     /** 一句话钩子 */
     hook: z.string().max(40),
+    /** 一句话定义：“……的人”。给没听说过这个职业的读者，也给搜索和问答工具直接摘用 */
+    definition: z.string().max(90).optional(),
     /** 栖息地 */
     habitat: z.string(),
     /** 出没时间 */
@@ -44,8 +46,23 @@ const jobs = defineCollection({
     trendNote: z.string(),
     /** 分类地位：《职业分类大典》里的名字，或“未定名” */
     status: z.string(),
+    /** 收入参考：带年份、地区或口径；查不到写“无公开统计” */
+    salary: z.string().optional(),
     /** 编者主观评分，1–5 */
     stats: z.object({ risk: score, solitude: score, barrier: score }),
+    /** 检索与实体关键词（别称、工序、标准号、关联概念） */
+    keywords: z.array(z.string()).default([]),
+    /** 相近物种的条目短名（如 saturation-diver） */
+    related: z.array(z.string()).default([]),
+    /** 常见追问（用于条目页问答与 FAQPage 结构化数据） */
+    faq: z
+      .array(
+        z.object({
+          q: z.string(),
+          a: z.string(),
+        }),
+      )
+      .default([]),
     /** 最后核对日期 */
     updated: z.coerce.date(),
   }),

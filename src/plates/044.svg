@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- launch trajectories rising into night sky -->
+  <path d="M164 210q-6-58 24-116M236 210q26-46 76-94" stroke-width="1.6" stroke-dasharray="4 6" />
+  <!-- symmetrical double-layer peony firework -->
+  <g transform="translate(188 92)">
+    <g stroke-width="1.8">
+      <path d="M0-20v-24M0 20v24M-20 0h-24M20 0h24M-14-14l-17-17M14 14l17 17M14-14l17-17M-14 14l-17 17" />
+    </g>
+    <circle r="14" stroke="var(--tint, #e2cf9f)" stroke-width="3" stroke-dasharray="3 6" />
+    <circle class="a-pulse" style="--d:2.6s" r="48" stroke="var(--accent, #c63d27)" stroke-width="1.6" stroke-dasharray="2 10" />
+    <g class="a-blink" style="--d:1.6s;--min:.25" fill="var(--accent, #c63d27)" stroke="none">
+      <circle cx="0" cy="-52" r="3.6" /><circle cx="26" cy="-45" r="3.2" /><circle cx="45" cy="-26" r="3.6" />
+      <circle cx="52" cy="0" r="3.2" /><circle cx="45" cy="26" r="3.6" /><circle cx="26" cy="45" r="3.2" />
+      <circle cx="0" cy="52" r="3.6" /><circle cx="-26" cy="45" r="3.2" /><circle cx="-45" cy="26" r="3.6" />
+      <circle cx="-52" cy="0" r="3.2" /><circle cx="-45" cy="-26" r="3.6" /><circle cx="-26" cy="-45" r="3.2" />
+    </g>
+    <circle r="4" fill="var(--accent, #c63d27)" stroke="none" />
+  </g>
+  <!-- secondary burst -->
+  <g class="a-blink" style="--d:2s;--delay:-.8s;--min:.2" transform="translate(312 114)" stroke="var(--accent, #c63d27)" stroke-width="2">
+    <path d="M0-24v10M0 14v10M-24 0h10M14 0h10M-17-17l7 7M10 10l7 7M17-17l-7 7M-10 10l-7 7" />
+  </g>
+  <!-- electronic firing console with audio waveform timeline -->
+  <rect x="44" y="210" width="312" height="62" rx="6" fill="var(--plate-fill, #ebe2cd)" />
+  <rect x="60" y="222" width="212" height="38" rx="3" fill="var(--tint, #e2cf9f)" stroke-width="1.8" />
+  <path d="M70 241h18l6-12 8 22 8-16 6 6h22l8-14 8 24 8-16 6 6h26l8-12 6 18 6-6h46" stroke-width="1.8" />
+  <path class="a-dash" style="--d:1.8s;--to:-36" d="M64 252h204" stroke="var(--accent, #c63d27)" stroke-width="2.2" stroke-dasharray="8 10" />
+  <circle cx="300" cy="241" r="8" fill="var(--accent, #c63d27)" stroke="var(--accent, #c63d27)" />
+  <path d="M324 230h16M324 242h16M324 254h16" stroke-width="2.2" />
+</svg>

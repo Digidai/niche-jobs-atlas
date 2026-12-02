@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- seabed silt -->
+  <path d="M20 228q54-14 108-4t112 8 140-12v56H20z" fill="var(--plate-fill, #ebe2cd)" />
+  <!-- shipwreck timber ribs emerging from sand -->
+  <g fill="var(--tint, #e2cf9f)">
+    <path d="M52 224q-8-34 8-62l11 4q-13 24-6 56z" />
+    <path d="M94 226q-6-36 10-64l11 4q-13 26-8 58z" />
+    <path d="M138 230q-4-32 10-56l11 4q-11 22-8 52z" />
+    <path d="M184 232q-2-26 10-46l10 4q-9 18-7 42z" />
+  </g>
+  <path d="M40 232q92 12 184 0" stroke-width="3.5" />
+  <!-- half-buried porcelain bowls -->
+  <path d="M110 214a18 14 0 0 0 36 0z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M156 218a20 15 0 0 0 40 0z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M159 223h34" stroke="var(--accent, #c63d27)" stroke-width="2" />
+  <!-- square archaeological quadrat grid -->
+  <path d="M72 198l138 6 24 52-148-8z" stroke="var(--accent, #c63d27)" stroke-width="2.2" />
+  <path d="M118 200l20 50M164 202l22 50M80 222l142 7" stroke="var(--accent, #c63d27)" stroke-width="1.4" stroke-dasharray="5 4" />
+  <path d="M72 192v18M210 198v18M234 248v16M86 242v16" stroke-width="2.4" />
+  <!-- suction dredge hose leading to surface -->
+  <path d="M206 186c-6-52 8-106 38-158" stroke-width="5.5" />
+  <path d="M206 186c-6-52 8-106 38-158" stroke="var(--plate-fill, #ebe2cd)" stroke-width="2.2" stroke-dasharray="4 6" />
+  <!-- scuba diver hovering with mapping slate -->
+  <g class="a-float" style="--d:4s;--y:-6px">
+    <rect x="284" y="76" width="46" height="14" rx="6" transform="rotate(-14 307 83)" fill="var(--tint, #e2cf9f)" />
+    <path d="M272 102l56-14 30 6-6 14-48 12-30-4z" fill="var(--plate-fill, #ebe2cd)" />
+    <path d="M356 94l22-10-4 14zM352 108l24 2-8 10z" fill="currentColor" />
+    <circle cx="258" cy="108" r="14" fill="var(--plate-fill, #ebe2cd)" />
+    <rect x="245" y="103" width="12" height="9" rx="2" fill="var(--tint, #e2cf9f)" />
+    <path d="M264 120l-24 22M222 140l20-6 6 20-20 6z" fill="var(--plate-fill, #ebe2cd)" />
+  </g>
+  <!-- rising air bubbles -->
+  <g stroke-width="1.8">
+    <circle class="a-rise" style="--d:2.6s;--y:-50px" cx="238" cy="92" r="3.4" />
+    <circle class="a-rise" style="--d:2.6s;--delay:-.9s;--y:-56px" cx="248" cy="80" r="2.4" />
+    <circle class="a-rise" style="--d:2.6s;--delay:-1.7s;--y:-46px" cx="232" cy="74" r="2.8" />
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- twin cinema reels turning slowly -->
+  <g class="a-spin" style="--d:16s;transform-box:view-box;transform-origin:82px 66px">
+    <circle cx="82" cy="66" r="36" fill="var(--plate-fill, #ebe2cd)" />
+    <circle cx="82" cy="48" r="7" /><circle cx="66" cy="76" r="7" /><circle cx="98" cy="76" r="7" />
+    <circle cx="82" cy="66" r="4" fill="currentColor" />
+  </g>
+  <g class="a-spin" style="--d:16s;transform-box:view-box;transform-origin:318px 66px">
+    <circle cx="318" cy="66" r="36" fill="var(--plate-fill, #ebe2cd)" />
+    <circle cx="318" cy="48" r="7" /><circle cx="302" cy="76" r="7" /><circle cx="334" cy="76" r="7" />
+    <circle cx="318" cy="66" r="4" fill="currentColor" />
+  </g>
+  <path d="M48 76l10 66M352 76l-10 66" stroke-width="2" />
+  <!-- inspection lightbox and 35mm perforated film strip -->
+  <rect x="44" y="126" width="312" height="118" rx="6" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M24 142h352M24 222h352" />
+  <path class="a-dash" style="--d:2.4s;--to:-24" d="M28 150h344M28 214h344" stroke-width="4" stroke-dasharray="4 8" />
+  <!-- scratched frames on left vs restored frames on right -->
+  <rect x="64" y="158" width="56" height="48" fill="var(--tint, #e2cf9f)" stroke-width="1.8" />
+  <rect x="132" y="158" width="56" height="48" fill="var(--tint, #e2cf9f)" stroke-width="1.8" />
+  <path d="M78 162l-4 40M96 160l3 42M148 162l-3 38M168 164l4 36" stroke-width="1.5" />
+  <rect x="212" y="158" width="56" height="48" fill="var(--plate-fill, #ebe2cd)" stroke-width="1.8" />
+  <rect x="280" y="158" width="56" height="48" fill="var(--plate-fill, #ebe2cd)" stroke-width="1.8" />
+  <path d="M218 198l16-18 12 12 10-8 8 14M286 198l16-18 12 12 10-8 8 14" stroke-width="1.6" />
+  <circle cx="254" cy="170" r="4" stroke-width="1.6" /><circle cx="322" cy="170" r="4" stroke-width="1.6" />
+  <!-- red scanning beam and restoration stylus -->
+  <path d="M200 130v110" stroke="var(--accent, #c63d27)" stroke-width="3" />
+  <g class="a-nudge" style="--d:2s;--x:4px;--y:-4px">
+    <path d="M200 178l44-58" stroke-width="4.5" />
+    <circle cx="200" cy="178" r="3" fill="var(--accent, #c63d27)" stroke="none" />
+  </g>
+</svg>

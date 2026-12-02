@@ -3,37 +3,42 @@ import { getCollection } from 'astro:content';
 import Pips from '../components/Pips.astro';
 import Plate from '../components/Plate.astro';
 import SpecimenCard from '../components/SpecimenCard.astro';
+import { VERDICTS } from '../data/appendix';
 import { ORDERS, orderOf } from '../data/orders';
 import Base from '../layouts/Base.astro';
 import { parseEntry } from '../lib/entry';
+import { buildHomeSchema } from '../lib/schema';
 import { SITE, TREND, pad, url } from '../lib/site';
 
 const jobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no);
-const sourceCount = jobs.reduce((sum, job) => sum + parseEntry(job.body ?? '', job.id).sources.length, 0);
+const parsed = jobs.map((job) => parseEntry(job.body ?? '', job.id));
+const sourceCount = parsed.reduce((sum, item) => sum + item.sources.length, 0);
+const lexiconCount = parsed.reduce((sum, item) => sum + item.lexicon.length, 0);
 
 // 封面上压着的三张图版
 const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).filter(Boolean);
+const jsonLd = buildHomeSchema(jobs, Astro.site);
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <section class="hero">
-    <div class="hero-title" aria-hidden="true">
+    <h1 class="hero-title">
       <span class="hero-title-main">小众职业</span>
       <span class="hero-title-sub">图鉴</span>
-    </div>
+    </h1>
 
     <div class="hero-body">
       <p class="kicker">A Field Guide to Niche Jobs · {SITE.edition}</p>
-      <h1 class="sr-only">{SITE.title}</h1>
       <p class="lede">
-        有人上班的第一件事是闻三袋臭气，有人半夜把耳朵贴在一根钢杆上听马路，有人在高压舱里一住就是 28 天。
+        有人上班的第一件事是闻三袋臭气，有人半夜把耳朵贴在一根钢杆上听马路，有人坐进内径 1.8 米的球舱潜向万米海底。
       </p>
       <p class="hero-text">
-        这些工作都是真的，干的人很少，知道的人更少。这本图鉴把它们当成稀有物种来观察：记下栖息地、出没时间、识别特征和天敌，再附一段现场笔记。
+        这些工作都是真的，干的人很少，知道的人更少。这本图鉴把它们当成稀有物种来观察：记下栖息地、出没时间、识别特征、行业行话和天敌，再附一段有据可查的现场笔记。
       </p>
       <dl class="tally">
         <div><dt>收录</dt><dd>{jobs.length}<small>种</small></dd></div>
         <div><dt>分作</dt><dd>{ORDERS.length}<small>目</small></dd></div>
+        {lexiconCount > 0 && <div><dt>行业行话</dt><dd>{lexiconCount}<small>条</small></dd></div>}
         <div><dt>引用来源</dt><dd>{sourceCount}<small>条</small></dd></div>
       </dl>
       <div class="hero-actions">
@@ -41,6 +46,7 @@ const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).f
           <span class="btn-dot" aria-hidden="true"></span>
           <span data-encounter-label="随机遇见一种">随机遇见一种</span>
         </button>
+        <a class="btn btn-ghost" href={url('/data/')}>数据总表</a>
         <a class="btn btn-ghost" href={url('/guide/')}>怎么读这本图鉴</a>
       </div>
     </div>
@@ -63,7 +69,7 @@ const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).f
     </div>
   </section>
 
-  <section class="toolbar" aria-label="检索">
+  <section class="toolbar" aria-label="检索与筛选">
     <nav class="order-nav" aria-label="按目浏览">
       {
         ORDERS.map((order) => (
@@ -76,8 +82,16 @@ const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).f
     </nav>
     <label class="search">
       <span class="sr-only">在图鉴里查找</span>
-      <input type="search" placeholder="查一种职业，比如“潜水”" autocomplete="off" data-search />
+      <input type="search" placeholder="搜职业、装备或关键词，如“潜水”“洛阳铲”" autocomplete="off" data-search />
     </label>
+    <div class="filter-bar" role="group" aria-label="快速筛选">
+      <button type="button" class="chip-btn is-active" data-filter="all">全部（{jobs.length}）</button>
+      <button type="button" class="chip-btn" data-filter="rarity5">极罕见 ●●●●●</button>
+      <button type="button" class="chip-btn" data-filter="up">种群增长 ↗</button>
+      <button type="button" class="chip-btn" data-filter="down">正在减少 ↘</button>
+      <button type="button" class="chip-btn" data-filter="uncoded">大典未单列</button>
+      <span class="match-count" data-match-count hidden></span>
+    </div>
     <p class="legend">
       <span><Pips value={5} label="稀有度示例" /> 稀有度：点越多，干这行的人越少</span>
       <span>{TREND.up.glyph} {TREND.flat.glyph} {TREND.down.glyph} 种群趋势</span>
@@ -85,8 +99,8 @@ const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).f
   </section>
 
   <p class="no-result" data-no-result hidden>
-    图鉴里还没有这种职业。可以<a href={`${SITE.repo}/issues/new/choose`} rel="noopener">提名它</a>，或者
-    <button type="button" class="link-btn" data-clear-search>清空重查</button>。
+    图鉴里还没有匹配这种筛选的职业。可以<a href={`${SITE.repo}/issues/new/choose`} rel="noopener">提名它</a>，或者
+    <button type="button" class="link-btn" data-clear-search>清空筛选重查</button>。
   </p>
 
   {
@@ -98,12 +112,19 @@ const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).f
             <p class="order-numeral" aria-hidden="true">{order.numeral}</p>
             <div>
               <h2>
-                {order.key}
-                <span lang="la">{order.latin}</span>
+                <a class="order-title-link" href={url(`/orders/${order.slug}/`)}>
+                  {order.key}
+                  <span lang="la">{order.latin}</span>
+                </a>
               </h2>
               <p class="order-tagline">{order.tagline}</p>
             </div>
-            <p class="order-blurb">{order.blurb}</p>
+            <div class="order-blurb-wrap">
+              <p class="order-blurb">{order.blurb}</p>
+              <a class="order-more" href={url(`/orders/${order.slug}/`)}>
+                进入{order.key}专页与物种对照表（{members.length} 种）→
+              </a>
+            </div>
           </header>
           <div class="grid">
             {members.map((job) => <SpecimenCard job={job} />)}
@@ -115,30 +136,55 @@ const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).f
 
   <section class="closing">
     <div class="closing-card">
-      <p class="kicker">附录</p>
-      <h2>传说中的神仙工作，是真的吗</h2>
-      <p>企鹅扶正员、酒店试睡员、年薪百万的熊猫饲养员。我们查了 7 个流传很广的“神仙职业”，没有一个是轻松高薪的长期工作。</p>
-      <a class="btn btn-ghost" href={url('/appendix/')}>去看伪物种辨析</a>
+      <p class="kicker">Panorama &amp; Codes</p>
+      <h2>《职业分类大典》里找得到它们吗</h2>
+      <p>哪几种写进了《职业分类大典》，哪几种是近几年才发布的新职业，哪几种至今查不到？全部 {jobs.length} 种职业列在一张总表里。</p>
+      <a class="btn btn-ghost" href={url('/data/')}>看数据总表与编码对照</a>
     </div>
     <div class="closing-card">
-      <p class="kicker">开源</p>
-      <h2>你身边有没有稀有物种</h2>
-      <p>图鉴的每个条目都是一个 Markdown 文件。你做着一份少有人知的工作，或者认识这样的人，欢迎补一条，也欢迎纠错。</p>
-      <a class="btn btn-ghost" href={`${SITE.repo}/blob/main/CONTRIBUTING.md`} rel="noopener">看投稿办法</a>
+      <p class="kicker">Field Lexicon</p>
+      <h2>各行的行话与规矩</h2>
+      <p>“五花土”“卡尾”“智能不服从”“修旧如旧”……散在各个条目里的术语、口诀和规矩，收在一页里。</p>
+      <a class="btn btn-ghost" href={url('/lexicon/')}>翻阅行话与规矩志</a>
+    </div>
+    <div class="closing-card">
+      <p class="kicker">Appendix</p>
+      <h2>传说中的神仙工作，是真的吗</h2>
+      <p>企鹅扶正员、酒店试睡员、凶宅试睡员、高薪熊猫饲养员。附录逐条查了 {VERDICTS.length} 个流传很广的说法，另有已经消失的职业和待收录名单。</p>
+      <a class="btn btn-ghost" href={url('/appendix/')}>去看伪物种辨析</a>
     </div>
   </section>
 
   <script is:inline>
-    // 首页检索：按名字、别称、英文名和一句话简介过滤卡片。
+    // 首页检索与筛选：支持 ?q= 地址栏参数（对接 SearchAction 结构化搜索）与快捷筛选。
     const input = document.querySelector('[data-search]');
+    const filterBtns = [...document.querySelectorAll('[data-filter]')];
     const cards = [...document.querySelectorAll('[data-card]')];
     const orders = [...document.querySelectorAll('[data-order]')];
     const empty = document.querySelector('[data-no-result]');
-    const apply = () => {
+    const countEl = document.querySelector('[data-match-count]');
+    let activeFilter = 'all';
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('q')) {
+      input.value = params.get('q');
+    }
+
+    const matchesFilter = (card) => {
+      if (activeFilter === 'rarity5') return card.dataset.rarity === '5';
+      if (activeFilter === 'up') return card.dataset.trend === 'up';
+      if (activeFilter === 'down') return card.dataset.trend === 'down';
+      if (activeFilter === 'uncoded') return card.dataset.uncoded === 'yes';
+      return true;
+    };
+
+    const apply = (syncUrl = false) => {
       const query = input.value.trim().toLowerCase();
+      const tokens = query ? query.split(/\s+/) : [];
       let shown = 0;
       for (const card of cards) {
-        const hit = !query || card.dataset.keywords.includes(query);
+        const textHit = tokens.every((t) => card.dataset.keywords.includes(t));
+        const hit = textHit && matchesFilter(card);
         card.hidden = !hit;
         if (hit) shown += 1;
       }
@@ -146,12 +192,36 @@ const cover = [11, 6, 21].map((no) => jobs.find((job) => job.data.no === no)!).f
         order.hidden = !order.querySelector('[data-card]:not([hidden])');
       }
       empty.hidden = shown > 0;
+      if (query || activeFilter !== 'all') {
+        countEl.hidden = false;
+        countEl.textContent = `筛出 ${shown} 种`;
+      } else {
+        countEl.hidden = true;
+      }
+      if (syncUrl) {
+        const nextUrl = new URL(location.href);
+        if (query) nextUrl.searchParams.set('q', input.value.trim());
+        else nextUrl.searchParams.delete('q');
+        history.replaceState(null, '', nextUrl);
+      }
     };
-    input.addEventListener('input', apply);
+
+    input.addEventListener('input', () => apply(true));
+    for (const btn of filterBtns) {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        for (const b of filterBtns) b.classList.toggle('is-active', b === btn);
+        apply(false);
+      });
+    }
     document.querySelector('[data-clear-search]').addEventListener('click', () => {
       input.value = '';
-      apply();
+      activeFilter = 'all';
+      for (const b of filterBtns) b.classList.toggle('is-active', b.dataset.filter === 'all');
+      apply(true);
       input.focus();
     });
+
+    if (input.value) apply(false);
   </script>
 </Base>

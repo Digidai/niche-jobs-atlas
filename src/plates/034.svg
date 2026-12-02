@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- depth scale to 10000 m -->
+  <path d="M38 40v216" stroke-width="1.6" />
+  <path d="M32 40h12M34 94h8M32 148h12M34 202h8M32 256h12" stroke-width="1.6" />
+  <g fill="currentColor" stroke="none" style="font-family:var(--font-latin, Georgia, serif)" font-style="italic" font-size="13">
+    <text x="50" y="45">0</text>
+    <text x="48" y="254">10000 m</text>
+  </g>
+  <!-- sweeping spotlight beam -->
+  <path class="a-sway" style="--d:4.2s;--r:6deg;transform-box:view-box;transform-origin:228px 118px" d="M228 118l142 52-38 76z" fill="var(--tint, #e2cf9f)" stroke="none" opacity=".75" />
+  <!-- deep trench slope and hydrothermal vent -->
+  <path d="M98 240l38 14 34 22h210l-16-42-26-44-18 2-18 46-46 12-54-18z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M324 190h16" stroke="var(--accent, #c63d27)" stroke-width="3.2" />
+  <!-- spherical manned submersible -->
+  <g>
+    <path d="M104 98l-16-14v48l16-14M104 102h58v28h-58z" fill="var(--tint, #e2cf9f)" />
+    <path d="M168 74v-12h24v12" fill="var(--plate-fill, #ebe2cd)" />
+    <circle class="a-blink" style="--d:1.8s" cx="180" cy="54" r="3.5" fill="var(--accent, #c63d27)" stroke="none" />
+    <circle cx="196" cy="112" r="40" fill="var(--plate-fill, #ebe2cd)" />
+    <circle cx="218" cy="116" r="13" fill="var(--tint, #e2cf9f)" stroke="var(--accent, #c63d27)" stroke-width="3" />
+    <path d="M148 156h86M164 152v4M214 152v4" stroke-width="3" />
+    <!-- sample basket and mechanical arm -->
+    <rect x="228" y="158" width="32" height="18" fill="var(--plate-fill, #ebe2cd)" stroke-width="2" />
+    <path d="M220 144l34 24 38-6" stroke-width="3" />
+    <path d="M292 162l10-6M292 162l10 7" stroke="var(--accent, #c63d27)" stroke-width="2.5" />
+  </g>
+  <!-- rising bubbles from thruster and hydrothermal vent -->
+  <g stroke-width="1.8">
+    <circle class="a-rise" style="--d:2.6s;--y:-48px" cx="122" cy="86" r="3.2" />
+    <circle class="a-rise" style="--d:2.6s;--delay:-1.1s;--y:-54px" cx="134" cy="80" r="2.2" />
+    <circle class="a-rise" style="--d:2.4s;--delay:-.5s;--y:-56px" cx="332" cy="178" r="3.6" />
+    <circle class="a-rise" style="--d:2.4s;--delay:-1.4s;--y:-50px" cx="342" cy="172" r="2.5" />
+  </g>
+</svg>

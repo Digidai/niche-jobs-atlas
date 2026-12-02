@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- underwater coral nursery rope frame and buoys -->
+  <circle cx="78" cy="38" r="10" fill="var(--tint, #e2cf9f)" />
+  <circle cx="322" cy="38" r="10" fill="var(--tint, #e2cf9f)" />
+  <path d="M78 48v136M322 48v136M64 70h272" />
+  <!-- hanging staghorn coral fragments swaying in current -->
+  <g class="a-sway" style="--d:3.6s;--r:5deg;transform-box:view-box;transform-origin:126px 70px">
+    <path d="M126 70v32" stroke-width="1.6" />
+    <path d="M126 102v28M126 114l-14-10M126 118l14-10M118 108l-4-10" stroke="var(--tint, #e2cf9f)" stroke-width="5" />
+    <path d="M126 102v28M126 114l-14-10M126 118l14-10" stroke-width="2" />
+  </g>
+  <g class="a-sway" style="--d:3.6s;--delay:-.8s;--r:5deg;transform-box:view-box;transform-origin:198px 70px">
+    <path d="M198 70v30" stroke-width="1.6" />
+    <path d="M198 100v32M198 114l-16-12M198 118l16-12M188 108l-4-10M208 110l5-10" stroke="var(--accent, #c63d27)" stroke-width="4.5" />
+  </g>
+  <g class="a-sway" style="--d:3.6s;--delay:-1.6s;--r:5deg;transform-box:view-box;transform-origin:270px 70px">
+    <path d="M270 70v32" stroke-width="1.6" />
+    <path d="M270 102v28M270 114l-14-10M270 118l14-10" stroke="var(--tint, #e2cf9f)" stroke-width="5" />
+    <path d="M270 102v28M270 114l-14-10M270 118l14-10" stroke-width="2" />
+  </g>
+  <!-- reef rock and newly transplanted coral plugs -->
+  <path d="M24 246q56-24 118-12t126 4 108-8v42H24z" fill="var(--plate-fill, #ebe2cd)" />
+  <rect x="104" y="222" width="32" height="10" rx="2" fill="var(--tint, #e2cf9f)" />
+  <rect x="184" y="226" width="32" height="10" rx="2" fill="var(--tint, #e2cf9f)" />
+  <rect x="264" y="222" width="32" height="10" rx="2" fill="var(--tint, #e2cf9f)" />
+  <path d="M120 222v-22M120 212l-10-8M120 210l10-8M280 222v-22M280 212l-10-8M280 210l10-8" stroke-width="2.6" />
+  <path d="M200 226v-26M200 214l-12-10M200 212l12-10" stroke="var(--accent, #c63d27)" stroke-width="3" />
+  <!-- small reef fish and rising bubbles -->
+  <g class="a-drift" style="--d:4.2s;--x:14px">
+    <path d="M144 172q12-8 24 0-12 8-24 0zm24 0l8-6v12z" fill="var(--tint, #e2cf9f)" stroke-width="1.8" />
+  </g>
+  <g stroke-width="1.8">
+    <circle class="a-rise" style="--d:2.8s;--y:-54px" cx="348" cy="184" r="3.2" />
+    <circle class="a-rise" style="--d:2.8s;--delay:-1.2s;--y:-60px" cx="358" cy="172" r="2.2" />
+  </g>
+</svg>

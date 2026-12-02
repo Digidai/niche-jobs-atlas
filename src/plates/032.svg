@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- tasting bench -->
+  <path d="M24 250h352" />
+  <path d="M38 268h324" stroke-width="1.6" stroke-dasharray="2 7" />
+  <!-- three tulip nosing glasses -->
+  <g fill="var(--plate-fill, #ebe2cd)">
+    <path d="M56 154h40c6 24 8 42-6 54-8 6-20 6-28 0-14-12-12-30-6-54z" />
+    <path d="M148 154h40c6 24 8 42-6 54-8 6-20 6-28 0-14-12-12-30-6-54z" />
+    <path d="M240 154h40c6 24 8 42-6 54-8 6-20 6-28 0-14-12-12-30-6-54z" />
+  </g>
+  <!-- spirit levels in glasses -->
+  <path d="M52 188q24 6 48 0c2 10-1 16-6 20-8 6-20 6-28 0-5-4-8-10-14-20z" fill="var(--tint, #e2cf9f)" stroke="none" />
+  <path d="M144 186q24 6 48 0c2 10-1 16-6 22-8 6-20 6-28 0-5-6-8-12-14-22z" fill="var(--tint, #e2cf9f)" stroke="none" />
+  <path d="M236 190q24 6 48 0c2 8-1 14-6 18-8 6-20 6-28 0-5-4-8-10-14-18z" fill="var(--tint, #e2cf9f)" stroke="none" />
+  <path d="M52 188q24 5 48 0M236 190q24 5 48 0" stroke-width="1.6" />
+  <path d="M145 186q23 6 46 0" stroke="var(--accent, #c63d27)" stroke-width="2.2" />
+  <path d="M76 213v37M56 250h40M168 213v37M148 250h40M260 213v37M240 250h40" />
+  <!-- graduated pipette poised above middle glass -->
+  <g class="a-float" style="--d:2.8s;--y:-4px">
+    <path d="M160 22h16q4 12 0 22h-16q-4-10 0-22z" fill="var(--accent, #c63d27)" stroke="var(--accent, #c63d27)" />
+    <path d="M156 44h24" stroke-width="3" />
+    <path d="M163 44v48l5 16 5-16V44z" fill="var(--plate-fill, #ebe2cd)" />
+    <path d="M168 56h5M168 68h5M168 80h5" stroke-width="1.5" />
+  </g>
+  <!-- falling seasoning drops -->
+  <g fill="var(--accent, #c63d27)" stroke="none">
+    <path class="a-fall" style="--d:1.5s;--y:58px" d="M168 114q4 7 0 11-4-4 0-11z" />
+    <path class="a-fall" style="--d:1.5s;--delay:-.75s;--y:58px" d="M168 114q4 7 0 11-4-4 0-11z" />
+  </g>
+  <!-- rising aroma lines -->
+  <g stroke="var(--accent, #c63d27)" stroke-width="1.8" stroke-dasharray="5 6">
+    <path class="a-dash" style="--d:1.8s" d="M152 146q-8-12 0-24t-4-20" />
+    <path class="a-dash" style="--d:1.8s;--delay:-.6s" d="M184 146q8-12 0-24t4-20" />
+  </g>
+  <!-- blending round record card -->
+  <g transform="rotate(4 338 184)">
+    <rect x="304" y="120" width="66" height="122" rx="3" fill="var(--plate-fill, #ebe2cd)" />
+    <path d="M316 142h42M316 160h32M316 178h42M316 196h26" stroke-width="1.8" />
+    <path d="M318 220l10-10 12 6 14-14" stroke="var(--accent, #c63d27)" stroke-width="2" />
+  </g>
+</svg>

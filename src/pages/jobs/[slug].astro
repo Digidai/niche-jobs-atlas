@@ -3,16 +3,18 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Pips from '../../components/Pips.astro';
 import Plate from '../../components/Plate.astro';
+import SpecimenCard from '../../components/SpecimenCard.astro';
 import { orderOf } from '../../data/orders';
 import Base from '../../layouts/Base.astro';
 import { parseEntry } from '../../lib/entry';
-import { RARITY, SITE, STAT_LABELS, TREND, pad, url } from '../../lib/site';
+import { buildJobSchema } from '../../lib/schema';
+import { RARITY, SITE, STAT_LABELS, TREND, absUrl, pad, url } from '../../lib/site';
 
 export async function getStaticPaths() {
   const jobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no);
   return jobs.map((job, i) => ({
     params: { slug: job.id },
-    props: { job, prev: jobs[i - 1] ?? null, next: jobs[i + 1] ?? null },
+    props: { job, prev: jobs[i - 1] ?? null, next: jobs[i + 1] ?? null, allJobs: jobs },
   }));
 }
 
@@ -20,31 +22,81 @@ interface Props {
   job: CollectionEntry<'jobs'>;
   prev: CollectionEntry<'jobs'> | null;
   next: CollectionEntry<'jobs'> | null;
+  allJobs: CollectionEntry<'jobs'>[];
 }
 
-const { job, prev, next } = Astro.props;
+const { job, prev, next, allJobs } = Astro.props;
 const { data } = job;
 const order = orderOf(data.order);
 const entry = parseEntry(job.body ?? '', job.id);
 const file = job.filePath ?? `src/content/jobs/${pad(data.no)}-${job.id}.md`;
 const updated = data.updated.toISOString().slice(0, 10);
 const two = (n: number) => String(n).padStart(2, '0');
-// 来源先列主要的几条，其余的折叠起来
 const MAIN_SOURCES = 8;
 const mainSources = entry.sources.slice(0, MAIN_SOURCES);
 const moreSources = entry.sources.slice(MAIN_SOURCES);
-// 首字下沉只在现场段以汉字开头时用；以数字、引号开头的不拆
 const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
+
+// 动态生成连续的中文序号（防止可选小节缺省时跳号）
+const NUMERALS = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
+const tocItems: { id: string; label: string; no: string }[] = [];
+const nextNo = (id: string, label: string) => {
+  const no = NUMERALS[tocItems.length] ?? String(tocItems.length + 1);
+  tocItems.push({ id, label, no });
+  return no;
+};
+const noScene = nextNo('sec-scene', '野外观察');
+const noWhat = nextNo('sec-what', '它在做什么');
+const noSteps = nextNo('sec-steps', '完整作业');
+const noLexicon = entry.lexicon.length > 0 ? nextNo('sec-lexicon', '行话与规矩') : '';
+const noFacts = nextNo('sec-facts', '冷知识');
+const noMyths = nextNo('sec-myths', '常见误认');
+const noPath = nextNo('sec-path', '如何成为');
+const noFaq = data.faq.length > 0 ? nextNo('sec-faq', '常见追问') : '';
+const noSources = nextNo('sec-sources', '资料来源');
+
+// 相近物种：优先采用 frontmatter 的 related，不足 3 个时从同目补齐
+const bySlug = new Map(allJobs.map((j) => [j.id, j]));
+const relatedJobs: CollectionEntry<'jobs'>[] = [];
+for (const slug of data.related) {
+  const hit = bySlug.get(slug);
+  if (hit && hit.id !== job.id && !relatedJobs.some((r) => r.id === hit.id)) {
+    relatedJobs.push(hit);
+  }
+}
+if (relatedJobs.length < 3) {
+  for (const candidate of allJobs.filter((j) => j.data.order === data.order && j.id !== job.id)) {
+    if (relatedJobs.length >= 3) break;
+    if (!relatedJobs.some((r) => r.id === candidate.id)) relatedJobs.push(candidate);
+  }
+}
+
+const canonical = absUrl(`/jobs/${job.id}/`, Astro.site);
+const lead = data.definition ? `${data.name}是${data.definition}。` : '';
+const metaDesc = `${lead}${data.hook}本页有工作现场、作业步骤、行话、收入和入行门槛，附 ${entry.sources.length} 条资料来源。`;
+const jsonLd = buildJobSchema(job, entry, Astro.site);
+const allTags = [...new Set([data.name, ...data.aka, data.order, ...data.keywords])];
 ---
 
-<Base title={`${data.name}（${data.en}）`} description={`${data.hook} ${SITE.title} No. ${pad(data.no)}。`}>
+<Base
+  title={`${data.name}是做什么的？工作内容、收入与入行门槛`}
+  description={metaDesc}
+  markdownPath={`/jobs/${job.id}.md`}
+  ogType="article"
+  ogImagePath={`/og/${job.id}.jpg`}
+  ogAlt={`No. ${pad(data.no)} ${data.name}（${data.en}）· ${SITE.title}`}
+  modifiedTime={updated}
+  articleSection={data.order}
+  tags={allTags}
+  jsonLd={jsonLd}
+>
   <article class="entry" style={`--accent:${order.color}`}>
     <nav class="crumbs" aria-label="位置">
       <a href={url('/')}>图鉴</a>
       <span aria-hidden="true">/</span>
-      <a href={url(`/#${order.slug}`)}>{order.key}</a>
+      <a href={url(`/orders/${order.slug}/`)}>{order.key}</a>
       <span aria-hidden="true">/</span>
-      <span>No. {pad(data.no)}</span>
+      <span>No. {pad(data.no)} {data.name}</span>
     </nav>
 
     <header class="entry-head">
@@ -59,7 +111,9 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
       <div class="entry-title">
         <p class="entry-no">
           No. {pad(data.no)}
-          <span class="entry-order">{order.key} · <i lang="la">{order.latin}</i></span>
+          <a class="entry-order" href={url(`/orders/${order.slug}/`)}>
+            {order.key} · <i lang="la">{order.latin}</i>
+          </a>
         </p>
         <h1 class:list={{ 'is-long': [...data.name].length >= 7 }}>{data.name}</h1>
         <p class="entry-latin">
@@ -68,6 +122,13 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
         </p>
         {data.aka.length > 0 && <p class="entry-aka">俗名：{data.aka.join('、')}</p>}
         <p class="entry-hook">{data.hook}</p>
+        {
+          data.definition && (
+            <p class="entry-def">
+              <b>{data.name}</b>是{data.definition}。
+            </p>
+          )
+        }
 
         <dl class="badges">
           <div>
@@ -102,6 +163,7 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
         <div><dt>种群数量</dt><dd>{data.population}</dd></div>
         <div><dt>趋势说明</dt><dd>{data.trendNote}</dd></div>
         <div><dt>分类地位</dt><dd>{data.status}</dd></div>
+        {data.salary && <div><dt>收入参考</dt><dd>{data.salary}</dd></div>}
         <div>
           <dt>编者印象</dt>
           <dd>
@@ -121,20 +183,31 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
     </section>
 
     <div class="entry-body">
-      <section class="sec sec-scene">
-        <h2><span class="sec-no">壹</span>野外观察</h2>
+      <nav class="entry-toc" aria-label="本页目录">
+        {
+          tocItems.map((item) => (
+            <a href={`#${item.id}`}>
+              <span>{item.no}</span>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <section class="sec sec-scene" id="sec-scene">
+        <h2><span class="sec-no">{noScene}</span>野外观察</h2>
         <div class:list={['scene', { 'scene-dropcap': dropcap }]}>
           {entry.scene.map((html) => <p set:html={html} />)}
         </div>
       </section>
 
-      <section class="sec">
-        <h2><span class="sec-no">贰</span>它在做什么</h2>
+      <section class="sec sec-what" id="sec-what">
+        <h2><span class="sec-no">{noWhat}</span>它在做什么</h2>
         {entry.what.map((html) => <p set:html={html} />)}
       </section>
 
-      <section class="sec">
-        <h2><span class="sec-no">叁</span>一次完整的作业</h2>
+      <section class="sec" id="sec-steps">
+        <h2><span class="sec-no">{noSteps}</span>一次完整的作业</h2>
         <ol class="steps">
           {
             entry.steps.map((step) => (
@@ -147,8 +220,27 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
         </ol>
       </section>
 
-      <section class="sec">
-        <h2><span class="sec-no">肆</span>冷知识</h2>
+      {
+        entry.lexicon.length > 0 && (
+          <section class="sec" id="sec-lexicon">
+            <h2><span class="sec-no">{noLexicon}</span>行话与规矩</h2>
+            <dl class="lexicon-list">
+              {entry.lexicon.map((item) => (
+                <div>
+                  <dt>{item.term}</dt>
+                  <dd set:html={item.html} />
+                </div>
+              ))}
+            </dl>
+            <p class="sec-foot-link">
+              <a href={url('/lexicon/')}>翻阅全站《行话与规矩志》→</a>
+            </p>
+          </section>
+        )
+      }
+
+      <section class="sec" id="sec-facts">
+        <h2><span class="sec-no">{noFacts}</span>冷知识</h2>
         <ul class="facts">
           {
             entry.facts.map((html, i) => (
@@ -161,8 +253,8 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
         </ul>
       </section>
 
-      <section class="sec">
-        <h2><span class="sec-no">伍</span>常见误认</h2>
+      <section class="sec" id="sec-myths">
+        <h2><span class="sec-no">{noMyths}</span>常见误认</h2>
         <ul class="myths">
           {
             entry.myths.map((item) => (
@@ -175,18 +267,34 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
         </ul>
       </section>
 
-      <section class="sec">
-        <h2><span class="sec-no">陆</span>如何成为</h2>
+      <section class="sec" id="sec-path">
+        <h2><span class="sec-no">{noPath}</span>如何成为</h2>
         {entry.path.map((html) => <p set:html={html} />)}
       </section>
 
-      <section class="sec sec-sources">
-        <h2><span class="sec-no">柒</span>资料来源</h2>
+      {
+        data.faq.length > 0 && (
+          <section class="sec" id="sec-faq">
+            <h2><span class="sec-no">{noFaq}</span>常见追问</h2>
+            <dl class="faq-list">
+              {data.faq.map((item) => (
+                <div>
+                  <dt>{item.q}</dt>
+                  <dd>{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+
+      <section class="sec sec-sources" id="sec-sources">
+        <h2><span class="sec-no">{noSources}</span>资料来源</h2>
         <ol class="sources">
           {
             mainSources.map((source) => (
               <li>
-                <a href={source.url} rel="noopener nofollow" target="_blank">{source.title}</a>
+                <a href={source.url} rel="noopener" target="_blank">{source.title}</a>
                 {source.meta && <span>{source.meta}</span>}
               </li>
             ))
@@ -199,7 +307,7 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
               <ol class="sources" start={mainSources.length + 1}>
                 {moreSources.map((source) => (
                   <li>
-                    <a href={source.url} rel="noopener nofollow" target="_blank">{source.title}</a>
+                    <a href={source.url} rel="noopener" target="_blank">{source.title}</a>
                     {source.meta && <span>{source.meta}</span>}
                   </li>
                 ))}
@@ -207,6 +315,12 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
             </details>
           )
         }
+        <div class="cite-box">
+          <p class="cite-label">引用这一页（CC BY 4.0）</p>
+          <p class="cite-text">
+            {SITE.title}. No. {pad(data.no)} {data.name}（{data.en}）[EB/OL]. ({updated}). {canonical}
+          </p>
+        </div>
         <p class="entry-meta">
           最后核对：<time datetime={updated}>{updated}</time>。发现错漏，可以
           <a href={`${SITE.repo}/edit/main/${file}`} rel="noopener">直接改这一页</a>，或者
@@ -214,6 +328,22 @@ const dropcap = /^[\u4e00-\u9fff]/.test(entry.scene[0] ?? '');
         </p>
       </section>
     </div>
+
+    {
+      relatedJobs.length > 0 && (
+        <section class="related-sec" aria-label="相近物种">
+          <header class="related-head">
+            <h2>相近物种</h2>
+            <a href={url(`/orders/${order.slug}/`)}>查看{order.key}全部物种 →</a>
+          </header>
+          <div class="related-grid">
+            {relatedJobs.map((item) => (
+              <SpecimenCard job={item} />
+            ))}
+          </div>
+        </section>
+      )
+    }
 
     <nav class="pager" aria-label="相邻条目">
       {

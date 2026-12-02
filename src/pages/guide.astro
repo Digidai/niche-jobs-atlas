@@ -1,22 +1,89 @@
 ---
+import { getCollection } from 'astro:content';
 import Pips from '../components/Pips.astro';
+import { ORDERS } from '../data/orders';
 import Base from '../layouts/Base.astro';
-import { RARITY, SITE, TREND, url } from '../lib/site';
+import { breadcrumbNode, publisherNode, websiteNode } from '../lib/schema';
+import { RARITY, SITE, TREND, absUrl, url } from '../lib/site';
 
+const jobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no);
 const levels = [5, 4, 3, 2, 1];
-const rarityNotes: Record<number, string> = {
-  5: '例：守时人、拟音师、蚊子饲养员',
-  4: '例：饱和潜水员、字体设计师、化石修理师',
-  3: '例：引航员、古籍修复师、器官捐献协调员',
-  2: '例：嗅辨员、钢琴调律师、人工增雨作业员',
-  1: '人不少，只是没人注意。例：塔吊司机',
+// 每一档举几个例子，直接从条目里取，免得条目改了这里忘了改
+const examples = (level: number) =>
+  jobs
+    .filter((job) => job.data.rarity === level)
+    .slice(0, 4)
+    .map((job) => job.data.name)
+    .join('、');
+const rarityNotes: Record<number, string> = Object.fromEntries(
+  levels.map((level) => {
+    const names = examples(level);
+    const lead = level === 1 ? '人不少，只是很少被外人看见。' : '';
+    return [level, names ? `${lead}例：${names}` : `${lead}本辑暂无`];
+  }),
+);
+
+const faq = [
+  {
+    q: '小众职业图鉴是什么？',
+    a: `一个开源的中文网站，把冷门职业当成稀有物种来写。目前收录 ${jobs.length} 种，每个职业一页，有图版、标本签、现场笔记、作业步骤、行话、冷知识、常见误认、入行路径和资料来源。`,
+  },
+  {
+    q: '什么样的职业算小众职业？',
+    a: '这里的标准有三条：真实存在，可以查证；从业者少，或者人不少却很少被外人看见；有一个让人想追问下去的地方。网上流传的“神仙工作”如果查不到实据，会放进附录的“伪物种辨析”，不进正文。',
+  },
+  {
+    q: '图鉴里的数字可靠吗？',
+    a: '每个数字都带年份和口径，来源列在条目末尾，可以点开核对。来源以媒体报道、机构发布、法规和标准为主，我们没有做实地采访；收入和人数很多只有个案或单一口径，条目里都标明了。',
+  },
+  {
+    q: '可以转载或引用图鉴的内容吗？',
+    a: `可以。文字和图版以 CC BY 4.0 发布，转载、改编、商用都行，注明出处“${SITE.title}”并附上链接即可。条目引用的报道、标准和论文，版权归各自的作者和机构。`,
+  },
+  {
+    q: '怎么提名或投稿一种职业？',
+    a: '到 GitHub 仓库提一个 issue，写上职业名、它哪里让人好奇，再附一个可靠的来源。想自己写的话，仓库里有条目模板和投稿办法；写进正文的事实需要能公开查证的来源。',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    publisherNode(Astro.site),
+    websiteNode(Astro.site),
+    breadcrumbNode(
+      [
+        { name: SITE.title, path: '/' },
+        { name: '凡例：怎么读这本图鉴', path: '/guide/' },
+      ],
+      Astro.site,
+    ),
+    {
+      '@type': 'AboutPage',
+      '@id': `${absUrl('/guide/', Astro.site)}#about`,
+      name: `凡例与资料核对准则 · ${SITE.title}`,
+      url: absUrl('/guide/', Astro.site),
+      inLanguage: 'zh-CN',
+      about: { '@id': `${absUrl('/', Astro.site)}#website` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${absUrl('/guide/', Astro.site)}#faq`,
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
 };
 ---
 
 <Base
   title="凡例：怎么读这本图鉴"
-  description="小众职业图鉴的凡例：每一页怎么读，稀有度怎么定，资料怎么核对，以及如何投稿和纠错。"
+  description="小众职业图鉴的凡例：每一页怎么读，五档稀有度怎么定，事实与引语怎么核对，开放数据如何引用，以及如何投稿和纠错。"
   section="guide"
+  jsonLd={jsonLd}
 >
   <div class="page">
     <header class="page-head">
@@ -25,28 +92,30 @@ const rarityNotes: Record<number, string> = {
       <p class="lede">这是一本借了博物图鉴体例的职业图鉴。把职业叫作“物种”是个玩笑，里面的事实不是。</p>
     </header>
 
-    <section>
+    <section id="about">
       <h2><small>What this is</small>这本图鉴是什么</h2>
       <p>
-        有些工作你每天都在受益，却从没见过干这行的人：自来水没有白白漏掉，手机上的时间分秒不差，电影里的脚步声踩在点上。这本图鉴收的就是这样的职业。入选的标准有三条：真实存在，可以查证；从业者少，或者人不少却很少被看见；有一个让人想追问下去的地方。
+        有些工作你每天都在受益，却从没见过干这行的人：自来水没有白白漏掉，手机上的时间分秒不差，电影里的脚步声踩在点上，天气预报用的高空数据每天有人放气球去取。这本图鉴收的就是这样的职业。入选的标准有三条：真实存在，可以查证；从业者少，或者人不少却很少被看见；有一个让人想追问下去的地方。
       </p>
       <p>
-        {SITE.edition}收录 30 种，分成六个“目”。“目”和每个职业的拉丁文“学名”都是戏拟的，不要拿去答题。写到与死亡有关的职业时，我们收起了玩笑。
+        {SITE.edition}收录 {jobs.length} 种职业，分成 {ORDERS.length} 个“目”。“目”和每个职业的拉丁文“学名”都是戏拟的，不要拿去答题。写到与死亡、伤病有关的职业时，我们收起了玩笑。
       </p>
     </section>
 
-    <section>
+    <section id="anatomy">
       <h2><small>Anatomy of a page</small>一页怎么读</h2>
       <dl class="scale scale-two">
         <div><dt>图版</dt><dd>每个职业一幅线描，画的是它最容易被认出来的装备或场面。图版是示意图，不是技术图纸。</dd></div>
-        <div><dt>标本签</dt><dd>栖息地、出没时间、识别特征（随身装备）、天敌、种群数量、分类地位，一眼看完这个职业的基本情况。</dd></div>
-        <div><dt>野外观察</dt><dd>一段现场。里面的时间、地点、数字和动作都来自公开报道，没有虚构的人物和对话。</dd></div>
-        <div><dt>它在做什么</dt><dd>用几句话讲清这份工作解决什么问题，为什么需要人来做。</dd></div>
+        <div><dt>标本签</dt><dd>栖息地、出没时间、识别特征（随身装备）、天敌、种群数量、分类地位、收入参考，一眼看完这个职业的基本情况。</dd></div>
+        <div><dt>野外观察</dt><dd>一段现场。里面的时间、地点、数字和动作都来自公开报道或标准规程，没有虚构的人物和对话。</dd></div>
+        <div><dt>它在做什么</dt><dd>这份工作解决什么问题，为什么需要人来做，仪器和自动化替代到了哪一步。</dd></div>
         <div><dt>一次完整的作业</dt><dd>把一次典型的工作拆成几步，从头走到尾。</dd></div>
+        <div><dt>行话与规矩</dt><dd>行内的术语、口诀、口令和规矩。全站的汇总见<a href={url('/lexicon/')}>行话与规矩志</a>。</dd></div>
         <div><dt>冷知识</dt><dd>查资料时让我们停下来多看一眼的事实。</dd></div>
         <div><dt>常见误认</dt><dd>外界对这个职业最常见的误会，以及实际情况。</dd></div>
-        <div><dt>如何成为</dt><dd>入行的路径、门槛、收入和难处。这一节不是求职指导，收入数字多是个案。</dd></div>
-        <div><dt>资料来源</dt><dd>这一页用到的全部来源，可以逐条点开核对。</dd></div>
+        <div><dt>如何成为</dt><dd>入行的路径、门槛、收入和难处。这一节不是求职指导，收入数字多是个案，都注明了年份和地区。</dd></div>
+        <div><dt>常见追问</dt><dd>读者最常问的几个问题：有多少人，挣多少钱，怎么入行。每一问单独拿出来也看得懂。</dd></div>
+        <div><dt>资料来源</dt><dd>这一页用到的全部来源：法规和标准的原文、主管部门和行业协会的发布、媒体报道和论文，可以逐条点开核对。</dd></div>
       </dl>
     </section>
 
@@ -76,22 +145,49 @@ const rarityNotes: Record<number, string> = {
       </p>
       <h3>分类地位</h3>
       <p>
-        2022 年版《中华人民共和国职业分类大典》共收 1639 个职业。条目里写了职业编码的，说明它在大典里有正式的名字；写“未定名”的，是大典里查不到它，行内人照样靠它吃饭。有的职业挂在别的职业下面当一个“工种”，我们也照实写出。编码依据的是大典的公开转录文本和各职业的国家职业标准，没有逐一核对大典原书。
+        2022 年版《中华人民共和国职业分类大典》共收 1639 个职业，此后人社部又分批发布了新职业和新工种。条目里写了职业编码的，说明它在大典或国家职业标准里有正式的名字；写“未定名”的，是大典里查不到它，行内人照样靠它吃饭。有的职业挂在别的职业下面当一个“工种”，我们也照实写出。编码依据的是大典的公开转录文本和各职业的国家职业标准，没有逐一核对大典原书。全部 {jobs.length} 种职业的对照见<a href={url('/data/')}>全景数据与大典编码</a>。
       </p>
     </section>
 
     <section id="sources">
       <h2><small>Sourcing</small>资料是怎么核对的</h2>
       <ul>
-        <li>每个条目先做一份调研笔记，逐条事实对应到实际打开读过的网页。优先用法规标准原文、主管部门和行业协会的发布、主流媒体的特稿和学术论文。</li>
+        <li>每个条目先做一份调研笔记，逐条事实对应到实际打开读过的网页。优先用法规和标准的原文、主管部门和行业协会的发布、主流媒体的特稿和学术论文。</li>
         <li>数字都带年份和口径。同一个数字有两种说法的，要么两个都写，要么不写。</li>
         <li>带引号的话是来源里的原话，原样照录，不替人改词。</li>
         <li>查不到的就写“查不到”“无统计”，不拿估计冒充事实。</li>
         <li>每页底部标着最后核对的日期。职业在变，数字会过时，以来源原文为准。</li>
       </ul>
       <p>
-        即便如此，错漏在所难免。发现问题，请到 <a href={`${SITE.repo}/issues/new/choose`} rel="noopener">GitHub 提一条勘误</a>，附上你的依据；每个条目页的底部也有“直接改这一页”的入口。
+        需要说明两点局限。第一，来源大多是媒体报道和机构发布，属于二手材料；我们没有做实地采访，“野外观察”是把几篇报道里的细节组织成的现场。第二，收入、人数这类数字很多只有个案或单一口径，条目里都标明了，引用时请连同年份和出处一起带上。
       </p>
+      <p>
+        错漏在所难免。发现问题，请到 <a href={`${SITE.repo}/issues/new/choose`} rel="noopener">GitHub 提一条勘误</a>，附上你的依据；每个条目页的底部也有“直接改这一页”的入口。
+      </p>
+    </section>
+
+    <section id="open">
+      <h2><small>Open Data &amp; License</small>开放数据与许可</h2>
+      <p>
+        文字、整理出的数据和图版以 <a href={SITE.licenseUrl} rel="noopener">CC BY 4.0</a> 发布，可以自由转载、改编，注明出处“{SITE.title}”并附上链接即可。网站代码以 MIT 许可开源。条目引用的报道、标准和论文，版权归各自的作者和机构。
+      </p>
+      <p>
+        想用程序读取的话，全站内容另有三种格式：<a href={url('/api/atlas.json')}>JSON 数据集</a>（全部条目的字段和分节文本）、<a href={url('/llms.txt')}>llms.txt</a>（给 AI 问答工具的站点索引）和 <a href={url('/llms-full.txt')}>llms-full.txt</a>（全部条目的纯文本合集）。新条目可以用 <a href={url('/rss.xml')}>RSS</a> 订阅。
+      </p>
+    </section>
+
+    <section id="faq">
+      <h2><small>FAQ</small>常见问题</h2>
+      <dl class="faq-list">
+        {
+          faq.map((item) => (
+            <div>
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
     <section id="contribute">
@@ -102,13 +198,6 @@ const rarityNotes: Record<number, string> = {
       <p>
         可以从<a href={url('/appendix/#backlog')}>待收录名单</a>里认领一种，也可以提名新的。写法、格式和核对要求见
         <a href={`${SITE.repo}/blob/main/CONTRIBUTING.md`} rel="noopener">投稿办法</a>。
-      </p>
-    </section>
-
-    <section>
-      <h2><small>License</small>许可</h2>
-      <p>
-        文字和图版以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" rel="noopener">CC BY 4.0</a> 发布，可以自由转载、改编，注明出处“{SITE.title}”并附上链接即可。网站代码以 MIT 许可开源。条目引用的报道、标准和论文，版权归各自的作者和机构。
       </p>
     </section>
   </div>

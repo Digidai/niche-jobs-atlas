@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- bamboo grove culms and swaying branches -->
+  <path d="M44 26v242M68 42v226M348 28v240M370 50v218" stroke-width="2.2" />
+  <path d="M40 92h8M40 162h8M64 122h8M64 192h8M344 102h8M344 176h8" stroke-width="2.5" />
+  <g class="a-sway" style="--d:3.8s;--r:4deg;transform-box:view-box;transform-origin:68px 80px">
+    <path d="M68 80l28-18M84 70q14-2 20 8-14 2-20-8zM92 62q12-10 22-4-10 10-22 4z" fill="var(--tint, #e2cf9f)" stroke-width="1.8" />
+  </g>
+  <g class="a-sway" style="--d:4.2s;--delay:-1.2s;--r:4deg;transform-box:view-box;transform-origin:348px 76px">
+    <path d="M348 76l-28-16M332 67q-14-2-20 8 14 2 20-8zM324 59q-12-10-22-4 10 10 22 4z" fill="var(--tint, #e2cf9f)" stroke-width="1.8" />
+  </g>
+  <!-- disguised panda suit with bear-ear hood -->
+  <circle cx="130" cy="66" r="10" fill="currentColor" />
+  <circle cx="182" cy="66" r="10" fill="currentColor" />
+  <circle cx="156" cy="92" r="28" fill="var(--plate-fill, #ebe2cd)" />
+  <ellipse cx="145" cy="90" rx="6" ry="4" transform="rotate(-18 145 90)" fill="currentColor" />
+  <ellipse cx="167" cy="90" rx="6" ry="4" transform="rotate(18 167 90)" fill="currentColor" />
+  <path d="M114 126q14-12 42-12t42 12l16 56-20 8-10-32v106h-56V158l-10 32-20-8z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M114 126q14-12 42-12t42 12l16 56-20 8-10-32q-28 8-56 0l-10 32-20-8z" fill="currentColor" />
+  <path d="M156 120v144M128 214h56" stroke-width="1.8" />
+  <!-- Yagi directional radio antenna and blinking signal meter -->
+  <path d="M214 162l108-36M248 151v38" stroke-width="2.6" />
+  <path d="M232 132l14 48M256 126l13 44M280 120l12 40M304 114l10 34" stroke-width="2.2" />
+  <rect x="224" y="188" width="52" height="36" rx="4" fill="var(--tint, #e2cf9f)" />
+  <g stroke="var(--accent, #c63d27)" stroke-width="3">
+    <path class="a-blink" style="--d:1.2s" d="M234 214v-6" />
+    <path class="a-blink" style="--d:1.2s;--delay:-.25s" d="M244 214v-11" />
+    <path class="a-blink" style="--d:1.2s;--delay:-.5s" d="M254 214v-16" />
+    <path class="a-blink" style="--d:1.2s;--delay:-.75s" d="M264 214v-21" />
+  </g>
+  <path d="M24 268h352" stroke-width="1.8" />
+</svg>

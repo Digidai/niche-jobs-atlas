@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- instrument panel with negative-pressure and temperature gauges -->
+  <rect x="48" y="44" width="208" height="106" rx="6" fill="var(--plate-fill, #ebe2cd)" />
+  <circle cx="104" cy="97" r="34" />
+  <circle cx="200" cy="97" r="34" />
+  <path d="M80 97a24 24 0 0 1 48 0M176 97a24 24 0 0 1 48 0" stroke-width="1.5" stroke-dasharray="3 6" />
+  <path d="M200 73a24 24 0 0 1 21 12" stroke="var(--accent, #c63d27)" stroke-width="2.5" />
+  <path class="a-sway" style="--d:5s;--r:3deg;transform-box:view-box;transform-origin:104px 104px" d="M104 104V74" stroke="var(--accent, #c63d27)" stroke-width="2.2" />
+  <path class="a-sway" style="--d:5.6s;--r:3deg;transform-box:view-box;transform-origin:200px 104px" d="M200 104l8-28" stroke="var(--accent, #c63d27)" stroke-width="2.2" />
+  <circle cx="104" cy="104" r="3" fill="currentColor" /><circle cx="200" cy="104" r="3" fill="currentColor" />
+  <!-- arched viewing niche with a quiet, steady warm flame -->
+  <path d="M288 150V86a32 32 0 0 1 64 0v64z" fill="var(--plate-fill, #ebe2cd)" />
+  <g class="a-float" style="--d:4.2s;--y:-4px">
+    <path d="M320 68c16 20 20 38 12 52-6 10-18 10-24 0-8-14-4-32 12-52z" fill="var(--tint, #e2cf9f)" />
+    <path d="M320 88c8 12 10 22 6 30-3 6-9 6-12 0-4-8-2-18 6-30z" fill="var(--accent, #c63d27)" stroke="var(--accent, #c63d27)" />
+  </g>
+  <!-- solemn altar table, draped cinerary casket, and white chrysanthemum -->
+  <path d="M36 250h328M64 250v22M336 250v22" />
+  <rect x="88" y="196" width="124" height="54" rx="3" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M84 196h132l-10 24H94z" fill="var(--tint, #e2cf9f)" />
+  <path d="M236 242l68-8" stroke-width="2.2" />
+  <g transform="translate(316 232)" fill="var(--plate-fill, #ebe2cd)" stroke-width="1.6">
+    <ellipse rx="16" ry="5" /><ellipse rx="16" ry="5" transform="rotate(45)" />
+    <ellipse rx="16" ry="5" transform="rotate(90)" /><ellipse rx="16" ry="5" transform="rotate(135)" />
+    <circle r="4" fill="var(--tint, #e2cf9f)" />
+  </g>
+</svg>

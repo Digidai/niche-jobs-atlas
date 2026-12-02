@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- steep ski slope and contour lines -->
+  <path d="M22 68q70-8 146 32t210 88" />
+  <path d="M30 128q94 12 184 56t162 66M26 192q88 16 178 58" stroke-width="1.5" stroke-dasharray="7 8" />
+  <!-- summit warning beacon -->
+  <path d="M74 66V44" />
+  <path d="M68 44v-8a6 6 0 0 1 12 0v8z" fill="var(--accent, #c63d27)" stroke="var(--accent, #c63d27)" />
+  <g class="a-blink" style="--d:1.4s;--min:.15" stroke="var(--accent, #c63d27)" stroke-width="2">
+    <path d="M74 22v6M56 36h6M86 36h6M61 25l4 4M87 25l-4 4" />
+  </g>
+  <!-- safety B-net along slope edge -->
+  <path d="M208 98v38M268 124v38M328 150v38M372 168v36" stroke-width="2.2" />
+  <path d="M208 104l164 70M208 128l164 70" stroke="var(--accent, #c63d27)" stroke-width="1.8" />
+  <path d="M228 112l-10 20M250 122l-10 20M288 138l-10 20M310 148l-10 20M348 164l-10 20" stroke="var(--accent, #c63d27)" stroke-width="1.3" />
+  <!-- planted ski poles -->
+  <path d="M98 108l-14 128M116 114l8 126" stroke-width="2.2" />
+  <path d="M78 224h14M116 228h14M94 110h10M112 116h10" stroke-width="2" />
+  <!-- twin-handle Akja rescue toboggan -->
+  <g transform="rotate(21 216 196)">
+    <path d="M98 184h44M98 202h44M290 184h46M290 202h46" stroke-width="2.4" />
+    <path d="M138 178q10-12 28-12h96q18 0 28 12l6 22q-12 14-34 14h-96q-22 0-34-14z" fill="var(--tint, #e2cf9f)" />
+    <rect x="164" y="172" width="100" height="22" rx="6" fill="var(--plate-fill, #ebe2cd)" />
+    <path d="M192 172v22M236 172v22" stroke-width="1.8" />
+    <path d="M214 198v14M207 205h14" stroke="var(--accent, #c63d27)" stroke-width="3.2" />
+  </g>
+  <!-- gently falling snowflakes -->
+  <g stroke-width="1.8">
+    <path class="a-fall" style="--d:3.6s;--y:52px" d="M150 42v10M145 47h10" />
+    <path class="a-fall" style="--d:3.6s;--delay:-1.2s;--y:56px" d="M244 48v10M239 53h10" />
+    <path class="a-fall" style="--d:3.6s;--delay:-2.4s;--y:50px" d="M326 68v10M321 73h10" />
+  </g>
+</svg>

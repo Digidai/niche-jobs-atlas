@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- frozen river surface with checkerboard ice grooves -->
+  <path d="M20 178h214M304 178h76" />
+  <path d="M22 208h104M20 240h92M58 178l-28 90M98 178l-24 90" stroke-width="1.6" />
+  <!-- rectangular open-water harvesting channel -->
+  <path d="M126 196h126l-20 68H106z" fill="var(--tint, #e2cf9f)" />
+  <!-- upright long-handled ice chisel -->
+  <path d="M62 46h16M70 46v134" stroke-width="3" />
+  <path d="M63 180h14l-3 26h-8z" fill="currentColor" />
+  <!-- slanted extraction chute -->
+  <path d="M182 216L354 112M214 234L378 135" stroke-width="2.2" />
+  <!-- floating ice block in water channel -->
+  <g class="a-float" style="--d:3.2s;--y:4px" fill="var(--plate-fill, #ebe2cd)">
+    <path d="M128 218l40-10 18 10-40 10z" />
+    <path d="M128 218v14l18 10v-14zM146 228l40-10v14l-40 10z" />
+  </g>
+  <!-- thick crystalline ice block hauled up the chute by hook and rope -->
+  <g class="a-nudge" style="--d:2.4s;--x:10px;--y:-6px">
+    <path d="M206 164l58-35 30 16-58 35z" fill="var(--plate-fill, #ebe2cd)" />
+    <path d="M206 164v26l30 16v-26z" fill="var(--tint, #e2cf9f)" />
+    <path d="M236 180l58-35v26l-58 35z" fill="var(--plate-fill, #ebe2cd)" />
+    <path d="M250 184l12-16M266 176l10-13" stroke-width="1.5" />
+    <path d="M280 142l86-52" stroke="var(--accent, #c63d27)" stroke-width="2.6" />
+    <path d="M280 142q-10 2-8 12 4 6 12 2" stroke="var(--accent, #c63d27)" stroke-width="2.8" />
+  </g>
+  <!-- stacked ice blocks on right bank -->
+  <rect x="298" y="210" width="66" height="30" fill="var(--plate-fill, #ebe2cd)" />
+  <rect x="308" y="182" width="56" height="28" fill="var(--plate-fill, #ebe2cd)" />
+  <!-- drifting frost mist -->
+  <g stroke-width="1.6" stroke-dasharray="5 6">
+    <path class="a-drift" style="--d:3.6s;--x:9px" d="M132 152q14-8 28 0t28 0" />
+    <path class="a-drift" style="--d:4.2s;--delay:-1.2s;--x:-8px" d="M154 132q12-7 24 0t24 0" />
+  </g>
+</svg>

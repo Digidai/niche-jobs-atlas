@@ -28,11 +28,14 @@ jobs:
 
       - run: npm ci
 
-      - name: 检查条目的编号、排版和腔调
+      - name: 检查条目的编号、格式、排版和腔调
         run: npm run check
 
       - name: 构建站点（条目格式不对会在这里报错）
         run: npm run build
+
+      - name: 检查构建产物（标题、结构化数据、站内链接、sitemap 等）
+        run: node scripts/audit-dist.mjs
 
       - name: 上传构建结果
         if: github.event_name != 'pull_request'

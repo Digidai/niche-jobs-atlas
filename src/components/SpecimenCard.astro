@@ -12,10 +12,33 @@ interface Props {
 const { job } = Astro.props;
 const { data } = job;
 const order = orderOf(data.order);
-const keywords = [data.name, ...data.aka, data.en, data.latin, data.hook, data.order].join(' ').toLowerCase();
+const keywords = [
+  data.name,
+  ...data.aka,
+  data.en,
+  data.latin,
+  data.hook,
+  data.order,
+  data.habitat,
+  ...data.gear,
+  data.status,
+  ...data.keywords,
+]
+  .join(' ')
+  .toLowerCase();
+const uncoded = /未定名|未单列/.test(data.status) ? 'yes' : 'no';
 ---
 
-<a class="card" href={url(`/jobs/${job.id}/`)} style={`--accent:${order.color}`} data-card data-keywords={keywords}>
+<a
+  class="card"
+  href={url(`/jobs/${job.id}/`)}
+  style={`--accent:${order.color}`}
+  data-card
+  data-keywords={keywords}
+  data-rarity={String(data.rarity)}
+  data-trend={data.trend}
+  data-uncoded={uncoded}
+>
   <Plate no={data.no} name={data.name} accent={order.color} />
   <div class="card-body">
     <p class="card-no">No. {pad(data.no)}</p>

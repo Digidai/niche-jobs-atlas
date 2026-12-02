@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- ground surface and grass tufts -->
+  <path d="M24 104h352" />
+  <path d="M44 104l-4-9M49 104l3-10M350 104l-3-8M355 104l4-9" stroke-width="1.8" />
+  <!-- three underground strata: topsoil, rammed earth, mottled tomb fill -->
+  <path d="M36 104h204v42H36z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M36 146h204v50H36z" fill="var(--tint, #e2cf9f)" />
+  <path d="M36 196h204v72H36z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M48 162h180M48 178h180" stroke-width="1.5" stroke-dasharray="9 7" />
+  <!-- arched tomb chamber with five-colored earth -->
+  <path d="M80 268v-38q0-24 26-24h64q26 0 26 24v38z" fill="var(--tint, #e2cf9f)" />
+  <g fill="var(--accent, #c63d27)" stroke="none">
+    <circle cx="98" cy="244" r="2.2" /><circle cx="116" cy="226" r="2" /><circle cx="164" cy="236" r="2.4" />
+    <circle cx="178" cy="252" r="2" /><circle cx="126" cy="256" r="2.2" /><circle cx="152" cy="220" r="1.8" />
+  </g>
+  <!-- borehole shaft -->
+  <path d="M130 104v136h16V104" fill="var(--plate-fill, #ebe2cd)" stroke-width="1.8" />
+  <!-- Luoyang shovel probing downward -->
+  <g class="a-nudge" style="--d:1.8s;--x:0px;--y:9px">
+    <path d="M124 22h28M138 22v178" stroke-width="3" />
+    <path d="M133 194h10v8h-10z" fill="currentColor" />
+    <path d="M129 202v26q0 12 9 15 9-3 9-15v-26q-9 6-18 0z" fill="var(--accent, #c63d27)" stroke="var(--accent, #c63d27)" />
+    <path d="M135 209v18" stroke="var(--plate-fill, #ebe2cd)" stroke-width="1.8" />
+  </g>
+  <!-- sample mat and three numbered cylindrical soil cores -->
+  <path d="M262 120h106l8 148H254z" fill="var(--plate-fill, #ebe2cd)" stroke-width="1.8" />
+  <rect x="274" y="138" width="54" height="22" rx="6" fill="var(--plate-fill, #ebe2cd)" />
+  <rect x="274" y="178" width="54" height="22" rx="6" fill="var(--tint, #e2cf9f)" />
+  <rect x="274" y="218" width="54" height="22" rx="6" fill="var(--accent, #c63d27)" stroke="var(--accent, #c63d27)" />
+  <path d="M292 138v22M310 138v22M292 178v22M310 178v22" stroke-width="1.4" />
+  <g fill="var(--plate-fill, #ebe2cd)" stroke="none">
+    <circle cx="286" cy="228" r="2" /><circle cx="302" cy="232" r="1.8" /><circle cx="316" cy="226" r="2.1" />
+  </g>
+  <g fill="currentColor" stroke="none" style="font-family:var(--font-latin, Georgia, serif)" font-style="italic" font-size="13">
+    <text x="336" y="154">1 m</text>
+    <text x="336" y="194">2 m</text>
+    <text x="336" y="234">3 m</text>
+  </g>
+</svg>

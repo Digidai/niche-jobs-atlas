@@ -34,7 +34,7 @@ const FONTS = [
     weight: 900,
     options: { variationAxes: { wght: 900 } },
     selector:
-      'h1, h2, h3, .brand-name, .seal, .btn, .hero-title, .order-numeral, .stamp, .label-title, .sec-no, .pager-link b, th, td:first-child, .scale dt, .scale dd b, .plain-list b, .foot-title',
+      'h1, h2, h3, .brand-name, .seal, .btn, .hero-title, .order-numeral, .stamp, .label-title, .sec-no, .pager-link b, th, td:first-child, .scale dt, .scale dd b, .plain-list b, .foot-title, .entry-toc a span, .lexicon-list dt, .faq-list dt, .cite-label, .bar-label b, .og-brand, .og-order',
     // 现场段的首字下沉也用这套字
     firstLetter: '.scene-dropcap p:first-child',
     // 图版 024 里那个“永”字
@@ -47,7 +47,7 @@ const FONTS = [
     source: 'LXGWWenKai-Regular.ttf',
     url: 'https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf',
     weight: 400,
-    selector: '.lede, .card-hook, .entry-hook, .order-tagline, .no-result',
+    selector: '.lede, .card-hook, .entry-hook, .order-tagline, .no-result, .og-hook',
   },
   {
     // 数字：IM Fell 的数字是老式的，0 像 o、1 像 I，编号容易看错，所以数字单独取思源宋体的

@@ -1,25 +1,67 @@
 ---
 import { getCollection } from 'astro:content';
 import Plate from '../components/Plate.astro';
-import { orderOf } from '../data/orders';
+import { ORDERS, orderOf } from '../data/orders';
 import Base from '../layouts/Base.astro';
-import { pad, url } from '../lib/site';
+import { breadcrumbNode, publisherNode, websiteNode } from '../lib/schema';
+import { SITE, absUrl, pad, url } from '../lib/site';
 
 const jobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    publisherNode(Astro.site),
+    websiteNode(Astro.site),
+    breadcrumbNode(
+      [
+        { name: SITE.title, path: '/' },
+        { name: '图版一览', path: '/plates/' },
+      ],
+      Astro.site,
+    ),
+    {
+      '@type': 'CollectionPage',
+      '@id': `${absUrl('/plates/', Astro.site)}#collection`,
+      name: `图版一览（共 ${jobs.length} 幅手绘动态 SVG 图版）· ${SITE.title}`,
+      url: absUrl('/plates/', Astro.site),
+      inLanguage: 'zh-CN',
+    },
+  ],
+};
 ---
 
-<Base title="图版一览" description="小众职业图鉴的全部图版：每个职业一幅手写的 SVG 线描。" section="plates">
+<Base
+  title="图版一览"
+  description={`小众职业图鉴的全部 ${jobs.length} 幅手绘动态 SVG 博物线描图版：每个职业画下最容易被认出来的那件器物或现场。`}
+  section="plates"
+  jsonLd={jsonLd}
+>
   <div class="page" style="padding-bottom:1.5rem">
     <header class="page-head">
-      <p class="kicker">Plates</p>
+      <p class="kicker">Plates · 1–{jobs.length}</p>
       <h1>图版一览</h1>
-      <p class="lede">每个职业一幅线描，画的是它最容易被认出来的那件东西。图版都是手写的 SVG，会动。</p>
+      <p class="lede">每个职业一幅线描，画的是它最容易被认出来的那件东西。{jobs.length} 幅图版都是手写的纯 SVG，会动。</p>
+      <div class="filter-bar" style="margin-top:1.1rem" role="group" aria-label="按目筛选图版">
+        <button type="button" class="chip-btn is-active" data-plate-filter="all">全部（{jobs.length}）</button>
+        {
+          ORDERS.map((o) => (
+            <button type="button" class="chip-btn" data-plate-filter={o.key} style={`--accent:${o.color}`}>
+              {o.key}
+            </button>
+          ))
+        }
+      </div>
     </header>
   </div>
   <div class="gallery">
     {
       jobs.map((job) => (
-        <a href={url(`/jobs/${job.id}/`)} style={`--accent:${orderOf(job.data.order).color}`}>
+        <a
+          href={url(`/jobs/${job.id}/`)}
+          style={`--accent:${orderOf(job.data.order).color}`}
+          data-plate-item
+          data-order={job.data.order}
+        >
           <Plate no={job.data.no} name={job.data.name} accent={orderOf(job.data.order).color} mode="full" />
           <span class="cover-caption">
             <b>No. {pad(job.data.no)}</b> {job.data.name}
@@ -28,4 +70,18 @@ const jobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no)
       ))
     }
   </div>
+
+  <script is:inline>
+    const plateBtns = [...document.querySelectorAll('[data-plate-filter]')];
+    const plateItems = [...document.querySelectorAll('[data-plate-item]')];
+    for (const btn of plateBtns) {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.plateFilter;
+        for (const b of plateBtns) b.classList.toggle('is-active', b === btn);
+        for (const item of plateItems) {
+          item.hidden = target !== 'all' && item.dataset.order !== target;
+        }
+      });
+    }
+  </script>
 </Base>

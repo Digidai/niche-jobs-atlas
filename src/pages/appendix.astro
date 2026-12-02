@@ -1,25 +1,29 @@
 ---
 import { BACKLOG, EMERGING, VANISHING, VERDICTS } from '../data/appendix';
 import Base from '../layouts/Base.astro';
+import { buildAppendixSchema } from '../lib/schema';
 import { SITE } from '../lib/site';
+
+const jsonLd = buildAppendixSchema(VERDICTS, Astro.site);
 ---
 
 <Base
   title="附录：伪物种、灭绝名录与待收录名单"
-  description="企鹅扶正员、酒店试睡员、年薪百万的熊猫饲养员是真的吗？附：正在消失的职业、刚被认定的新职业，以及图鉴的待收录名单。"
+  description={`企鹅扶正员、酒店试睡员、凶宅试睡员、年薪百万的熊猫饲养员是真的吗？逐条核查 ${VERDICTS.length} 个网络流传“神仙工作”，附正在消失与刚被认定的新职业及待收录名单。`}
   section="appendix"
+  jsonLd={jsonLd}
 >
   <div class="page">
     <header class="page-head">
       <p class="kicker">Appendix</p>
       <h1>附录</h1>
-      <p class="lede">正文之外的三份名单：被传成“神仙工作”的伪物种，正在消失和刚刚出现的职业，还有我们想写而没来得及写的。</p>
+      <p class="lede">正文之外的三份名单：被传成“神仙工作”的伪物种，正在消失和刚刚出现的职业，还有已经查实线索、等待入册的候选物种。</p>
     </header>
 
     <section id="pseudo">
       <h2><small>Appendix I · Pseudospecies</small>伪物种辨析</h2>
       <p class="intro">
-        网上隔一阵就会流传一批“轻松、高薪、名额极少”的工作。我们挑了 7 个流传最广的去查：1 个是谣言，1 个是误读，3 个是营销或招募活动，2 个是被简化了的真事。没有一个是轻松高薪的长期职业。
+        网上隔一阵就会流传一批“轻松、高薪、名额极少”的工作。我们挑了 {VERDICTS.length} 个流传最广的说法逐一溯源核查：有的是彻头彻尾的谣言或误读，有的是品牌短期营销或骗局，有的是被严重夸大薪酬的辛苦活。没有一个是轻松高薪的长期职业。
       </p>
       <ul class="verdicts">
         {
@@ -33,7 +37,7 @@ import { SITE } from '../lib/site';
                 {item.refs.map((ref, i) => (
                   <>
                     {i > 0 && '；'}
-                    <a href={ref.url} rel="noopener nofollow" target="_blank">{ref.title}</a>
+                    <a href={ref.url} rel="noopener" target="_blank">{ref.title}</a>
                   </>
                 ))}
               </p>
@@ -60,7 +64,7 @@ import { SITE } from '../lib/site';
                     {' '}（{item.refs.map((ref, i) => (
                       <>
                         {i > 0 && '；'}
-                        <a href={ref.url} rel="noopener nofollow" target="_blank">{ref.title}</a>
+                        <a href={ref.url} rel="noopener" target="_blank">{ref.title}</a>
                       </>
                     ))}）
                   </span>
@@ -82,7 +86,7 @@ import { SITE } from '../lib/site';
                     {' '}（{item.refs.map((ref, i) => (
                       <>
                         {i > 0 && '；'}
-                        <a href={ref.url} rel="noopener nofollow" target="_blank">{ref.title}</a>
+                        <a href={ref.url} rel="noopener" target="_blank">{ref.title}</a>
                       </>
                     ))}）
                   </span>
@@ -97,7 +101,7 @@ import { SITE } from '../lib/site';
     <section id="backlog">
       <h2><small>Appendix III · Wanted</small>待收录名单</h2>
       <p class="intro">
-        下面这些职业已经查到了可靠的线索，还没有写成条目。每一种后面附了一个让我们想写它的事实。想认领其中一种，或者提名名单之外的，请看
+        下面这 {BACKLOG.length} 种职业已经查到了可靠的公开线索，还没有写成完整条目。每一种后面附了一个让我们想写它的事实。想认领其中一种，或者提名名单之外的，请看
         <a href={`${SITE.repo}/blob/main/CONTRIBUTING.md`} rel="noopener">投稿办法</a>。
       </p>
       <div class="table-wrap">
@@ -111,14 +115,14 @@ import { SITE } from '../lib/site';
                 <tr>
                   <td>{item.name}</td>
                   <td>{item.hook}</td>
-                  <td><a href={item.ref.url} rel="noopener nofollow" target="_blank">{item.ref.title}</a></td>
+                  <td><a href={item.ref.url} rel="noopener" target="_blank">{item.ref.title}</a></td>
                 </tr>
               ))
             }
           </tbody>
         </table>
       </div>
-      <p class="refs" style="margin-top:1rem">以上内容核对截止 2026 年 11 月 24 日。</p>
+      <p class="refs" style="margin-top:1rem">以上内容核对截止 {SITE.updated}。</p>
     </section>
   </div>
 </Base>

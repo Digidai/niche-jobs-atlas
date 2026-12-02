@@ -1,19 +1,46 @@
 ---
 import { getCollection } from 'astro:content';
 import '../styles/global.css';
-import { SITE, url } from '../lib/site';
+import { SITE, absUrl, url } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
   /** 当前所在的栏目，用来高亮导航 */
-  section?: 'atlas' | 'plates' | 'appendix' | 'guide';
+  section?: 'atlas' | 'orders' | 'data' | 'lexicon' | 'plates' | 'appendix' | 'guide';
+  ogType?: 'website' | 'article';
+  ogImagePath?: string;
+  ogAlt?: string;
+  modifiedTime?: string;
+  articleSection?: string;
+  tags?: string[];
+  noindex?: boolean;
+  /** 这一页的 Markdown 版本（给程序和 AI 工具读） */
+  markdownPath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = SITE.description, section = 'atlas' } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  section = 'atlas',
+  ogType = 'website',
+  ogImagePath = '/og.jpg',
+  ogAlt = `${SITE.title}：${SITE.subtitle}`,
+  modifiedTime,
+  articleSection,
+  tags = [],
+  noindex = false,
+  markdownPath,
+  jsonLd,
+} = Astro.props;
+
 const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title}：${SITE.subtitle}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(url('/og.png'), Astro.site).href;
+const ogImage = absUrl(ogImagePath, Astro.site);
+const robotsContent = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const slugs = (await getCollection('jobs')).map((job) => job.id);
 const jobsBase = url('/jobs/');
@@ -26,17 +53,36 @@ const jobsBase = url('/jobs/');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href={url('/sitemap.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS 订阅`} href={url('/rss.xml')} />
+    <link rel="alternate" type="application/json" title={`${SITE.title} 数据集`} href={url('/api/atlas.json')} />
+    {markdownPath && <link rel="alternate" type="text/markdown" title="本页的 Markdown 版本" href={url(markdownPath)} />}
     <meta name="theme-color" content="#f3ecdd" />
-    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {ogType === 'article' && articleSection && <meta property="article:section" content={articleSection} />}
+    {ogType === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <meta name="generator" content={Astro.generator} />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -46,8 +92,10 @@ const jobsBase = url('/jobs/');
         <span class="brand-name">{SITE.title}</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href={url('/')} aria-current={section === 'atlas' ? 'page' : undefined}>图鉴</a>
+        <a href={url('/')} aria-current={section === 'atlas' || section === 'orders' ? 'page' : undefined}>图鉴</a>
         <a href={url('/plates/')} aria-current={section === 'plates' ? 'page' : undefined}>图版</a>
+        <a href={url('/data/')} aria-current={section === 'data' ? 'page' : undefined}>全景</a>
+        <a href={url('/lexicon/')} aria-current={section === 'lexicon' ? 'page' : undefined}>行话</a>
         <a href={url('/appendix/')} aria-current={section === 'appendix' ? 'page' : undefined}>附录</a>
         <a href={url('/guide/')} aria-current={section === 'guide' ? 'page' : undefined}>凡例</a>
         <a href={SITE.repo} rel="noopener">GitHub</a>
@@ -65,13 +113,18 @@ const jobsBase = url('/jobs/');
           {SITE.title} · {SITE.edition}
         </p>
         <p>
-          文字与图版以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" rel="noopener">CC BY 4.0</a> 发布，代码以 MIT 许可开源。
+          文字与图版以 <a href={SITE.licenseUrl} rel="noopener">CC BY 4.0</a> 发布，代码以 MIT 许可开源。
           条目里的数字都带年份和出处，引语是原话；发现错漏，欢迎到
           <a href={`${SITE.repo}/issues`} rel="noopener">GitHub</a> 提出来。
         </p>
         <p class="foot-links">
           <a href={url('/guide/')}>怎么读这本图鉴</a>
+          <a href={url('/data/')}>数据总表与大典编码</a>
+          <a href={url('/lexicon/')}>行话与规矩志</a>
           <a href={url('/appendix/')}>伪物种与待收录名单</a>
+          <a href={url('/api/atlas.json')}>JSON 数据集</a>
+          <a href={url('/llms.txt')}>llms.txt</a>
+          <a href={url('/rss.xml')}>RSS</a>
           <a href={`${SITE.repo}/blob/main/CONTRIBUTING.md`} rel="noopener">投稿一种职业</a>
         </p>
       </div>

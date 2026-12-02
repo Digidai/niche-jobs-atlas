@@ -1,0 +1,169 @@
+---
+// 每个职业独立的 1200×630 社交分享卡片版面（由 scripts/build-og.mjs 截图输出至 public/og/<slug>.png）。
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Pips from '../../components/Pips.astro';
+import Plate from '../../components/Plate.astro';
+import { orderOf } from '../../data/orders';
+import '../../styles/global.css';
+import { RARITY, SITE, TREND, pad } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+  return jobs.map((job) => ({
+    params: { slug: job.id },
+    props: { job },
+  }));
+}
+
+interface Props {
+  job: CollectionEntry<'jobs'>;
+}
+
+const { job } = Astro.props;
+const { data } = job;
+const order = orderOf(data.order);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{data.name} · {SITE.title}</title>
+    <style>
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        margin: 0;
+      }
+      .og-card {
+        display: grid;
+        grid-template-columns: 1fr 480px;
+        align-items: center;
+        gap: 44px;
+        width: 1200px;
+        height: 630px;
+        padding: 44px 54px;
+        border: 12px solid var(--ink);
+        border-left: 24px solid var(--accent);
+      }
+      .og-meta {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+      }
+      .og-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .og-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 22px;
+        letter-spacing: 0.1em;
+      }
+      .og-order {
+        color: var(--accent);
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 20px;
+      }
+      .og-no {
+        margin: 0 0 6px;
+        color: var(--accent);
+        font-family: var(--font-latin);
+        font-size: 28px;
+        font-style: italic;
+      }
+      .og-name {
+        font-size: 68px;
+        line-height: 1.1;
+        letter-spacing: 0.04em;
+      }
+      .og-name.is-long {
+        font-size: 54px;
+      }
+      .og-latin {
+        margin: 10px 0 22px;
+        color: var(--ink-2);
+        font-family: var(--font-latin);
+        font-size: 22px;
+      }
+      .og-hook {
+        margin: 0;
+        padding-left: 18px;
+        border-left: 5px solid var(--accent);
+        font-family: var(--font-note);
+        font-size: 30px;
+        line-height: 1.5;
+      }
+      .og-foot {
+        display: flex;
+        gap: 36px;
+        padding-top: 16px;
+        border-top: 1px dashed var(--rule);
+        font-size: 19px;
+        color: var(--ink-2);
+      }
+      .og-foot b {
+        color: var(--ink);
+      }
+      .og-plate-frame {
+        padding: 12px 12px 14px;
+        border: 2px solid var(--ink);
+        background: var(--card);
+        box-shadow: 10px 10px 0 var(--paper-3);
+      }
+      .og-plate-frame .plate {
+        border: 1px solid var(--rule);
+      }
+      .og-plate-cap {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 10px;
+        font-size: 16px;
+        color: var(--ink-2);
+      }
+      .plate svg [class^='a-'] {
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="og-card" style={`--accent:${order.color}`}>
+      <div class="og-meta">
+        <div class="og-top">
+          <span class="og-brand"><span class="seal">鉴</span>{SITE.title}</span>
+          <span class="og-order">{order.numeral} · {order.key}</span>
+        </div>
+        <div>
+          <p class="og-no">No. {pad(data.no)}</p>
+          <h1 class:list={['og-name', { 'is-long': [...data.name].length >= 7 }]}>{data.name}</h1>
+          <p class="og-latin"><i lang="la">{data.latin}</i> · {data.en}</p>
+          <p class="og-hook">{data.hook}</p>
+        </div>
+        <div class="og-foot">
+          <span>稀有度：<Pips value={data.rarity} label="稀有度" /> <b>{RARITY[data.rarity].label}</b>（{RARITY[data.rarity].range}）</span>
+          <span>趋势：<b>{TREND[data.trend].glyph} {TREND[data.trend].label}</b></span>
+        </div>
+      </div>
+      <div class="og-plate-frame">
+        <Plate no={data.no} name={data.name} accent={order.color} mode="full" />
+        <div class="og-plate-cap">
+          <span>Plate {pad(data.no)}</span>
+          <span>{data.gear.slice(0, 3).join(' · ')}</span>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

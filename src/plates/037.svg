@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- altitude scale to 30 km -->
+  <path d="M336 38v222" stroke-width="1.6" />
+  <path d="M330 38h12M332 94h8M330 150h12M332 206h8M330 260h12" stroke-width="1.6" />
+  <g fill="currentColor" stroke="none" style="font-family:var(--font-latin, Georgia, serif)" font-style="italic" font-size="13">
+    <text x="346" y="43">30 km</text>
+    <text x="346" y="260">0</text>
+  </g>
+  <!-- ground horizon, louvered Stevenson screen, release dome, receiving dish -->
+  <path d="M24 260h296" />
+  <path d="M38 198l26-10 26 10" />
+  <rect x="42" y="198" width="44" height="40" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M48 208h32M48 218h32M48 228h32M48 238v22M80 238v22" stroke-width="1.8" />
+  <path d="M106 260v-32a26 26 0 0 1 52 0v32z" fill="var(--plate-fill, #ebe2cd)" />
+  <path d="M124 260v-18h16v18" stroke-width="1.8" />
+  <path d="M196 260v-24M184 260h24" />
+  <path d="M178 222a24 24 0 0 0 36 14z" fill="var(--tint, #e2cf9f)" />
+  <path d="M198 226l10-12" stroke="var(--accent, #c63d27)" stroke-width="2.2" />
+  <!-- ascending sounding balloon and cross-winged radiosonde -->
+  <g class="a-float" style="--d:4s;--y:-8px">
+    <path d="M232 20c28 0 48 20 48 46 0 24-16 42-40 54l-8 8-8-8c-24-12-40-30-40-54 0-26 20-46 48-46z" fill="var(--plate-fill, #ebe2cd)" />
+    <path d="M206 54q4-18 22-22" stroke-width="1.8" />
+    <path d="M232 128v38" stroke-width="1.6" />
+    <path d="M220 146q12-12 24 0z" fill="var(--accent, #c63d27)" stroke="var(--accent, #c63d27)" />
+    <path d="M212 172h40l-6 14h-28z" fill="var(--tint, #e2cf9f)" />
+    <rect x="225" y="166" width="14" height="24" fill="var(--plate-fill, #ebe2cd)" />
+  </g>
+  <!-- pulsing radio telemetry waves -->
+  <g stroke="var(--accent, #c63d27)" stroke-width="1.8">
+    <circle class="a-pulse" style="--d:2.4s" cx="232" cy="178" r="24" />
+    <circle class="a-pulse" style="--d:2.4s;--delay:-1.2s" cx="232" cy="178" r="24" />
+  </g>
+  <path d="M224 196l-14 16" stroke="var(--accent, #c63d27)" stroke-width="1.5" stroke-dasharray="3 5" />
+</svg>

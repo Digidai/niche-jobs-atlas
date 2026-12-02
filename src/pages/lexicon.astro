@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import { ORDERS, orderOf } from '../data/orders';
+import Base from '../layouts/Base.astro';
+import { parseEntry } from '../lib/entry';
+import { buildLexiconSchema } from '../lib/schema';
+import { pad, url } from '../lib/site';
+
+const jobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no);
+
+const entriesWithTerms = jobs.map((job) => {
+  const entry = parseEntry(job.body ?? '', job.id);
+  return {
+    job,
+    order: orderOf(job.data.order),
+    terms: entry.lexicon,
+  };
+});
+
+const flatTerms = entriesWithTerms.flatMap(({ job, order, terms }) =>
+  terms.map((t) => ({
+    term: t.term,
+    html: t.html,
+    text: t.text,
+    jobId: job.id,
+    jobNo: job.data.no,
+    jobName: job.data.name,
+    orderKey: order.key,
+    orderColor: order.color,
+  })),
+);
+
+const jsonLd = buildLexiconSchema(flatTerms, Astro.site);
+---
+
+<Base
+  title="行话与规矩志：小众职业的术语、口诀和规矩"
+  description={`${flatTerms.length} 条小众职业的行话、术语、口诀和规矩，来自图鉴收录的 ${jobs.length} 种职业，按六个分目排列，每条都能点回对应的条目。`}
+  section="lexicon"
+  jsonLd={jsonLd}
+>
+  <div class="hub">
+    <nav class="crumbs" aria-label="位置">
+      <a href={url('/')}>图鉴</a>
+      <span aria-hidden="true">/</span>
+      <span>行话与规矩志</span>
+    </nav>
+
+    <header class="hub-head">
+      <p class="kicker">Field Lexicon &amp; Unwritten Rules</p>
+      <h1>行话与规矩志</h1>
+      <p class="lede">
+        每个行当都有外人听不懂的词和自己的规矩：考古探工看“五花土”，导盲犬学“智能不服从”，古籍修复讲“修旧如旧”，珊瑚养护员在水下干活要“斜倒立”。
+      </p>
+      <dl class="tally">
+        <div><dt>收录词条</dt><dd>{flatTerms.length}<small>条</small></dd></div>
+        <div><dt>覆盖职业</dt><dd>{entriesWithTerms.filter((e) => e.terms.length > 0).length}<small>种</small></dd></div>
+        <div><dt>所属分目</dt><dd>{ORDERS.length}<small>目</small></dd></div>
+      </dl>
+    </header>
+
+    <section class="toolbar" aria-label="检索行话">
+      <nav class="order-nav" aria-label="按目跳转">
+        {
+          ORDERS.map((order) => (
+            <a href={`#lex-${order.slug}`} style={`--accent:${order.color}`}>
+              <i aria-hidden="true" />
+              {order.key}
+            </a>
+          ))
+        }
+      </nav>
+      <label class="search">
+        <span class="sr-only">查找行话或职业</span>
+        <input type="search" placeholder="搜词条、解释或职业名……" autocomplete="off" data-lex-search />
+      </label>
+    </section>
+
+    <p class="no-result" data-lex-empty hidden>
+      没有找到匹配的行话词条。<button type="button" class="link-btn" data-lex-clear>清空重查</button>
+    </p>
+
+    {
+      ORDERS.map((order) => {
+        const orderItems = flatTerms.filter((item) => item.orderKey === order.key);
+        return (
+          <section class="lex-order" id={`lex-${order.slug}`} style={`--accent:${order.color}`} data-lex-group>
+            <header class="order-head">
+              <p class="order-numeral" aria-hidden="true">{order.numeral}</p>
+              <div>
+                <h2>
+                  <a class="order-title-link" href={url(`/orders/${order.slug}/`)}>
+                    {order.key}
+                    <span lang="la">{order.latin}</span>
+                  </a>
+                </h2>
+                <p class="order-tagline">{order.tagline}</p>
+              </div>
+              <p class="order-blurb">本目共收 {orderItems.length} 条行话与操作规矩。</p>
+            </header>
+
+            <div class="lex-grid">
+              {orderItems.map((item) => (
+                <article
+                  class="lex-card"
+                  data-lex-item
+                  data-search={`${item.term} ${item.text} ${item.jobName} ${item.orderKey}`.toLowerCase()}
+                >
+                  <header class="lex-card-head">
+                    <h3>{item.term}</h3>
+                    <a class="lex-job-link" href={url(`/jobs/${item.jobId}/#sec-lexicon`)}>
+                      No. {pad(item.jobNo)} {item.jobName}
+                    </a>
+                  </header>
+                  <p set:html={item.html} />
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <script is:inline>
+    const lexInput = document.querySelector('[data-lex-search]');
+    const lexItems = [...document.querySelectorAll('[data-lex-item]')];
+    const lexGroups = [...document.querySelectorAll('[data-lex-group]')];
+    const lexEmpty = document.querySelector('[data-lex-empty]');
+
+    const filterLex = () => {
+      const q = lexInput.value.trim().toLowerCase();
+      let shown = 0;
+      for (const el of lexItems) {
+        const hit = !q || el.dataset.search.includes(q);
+        el.hidden = !hit;
+        if (hit) shown += 1;
+      }
+      for (const group of lexGroups) {
+        group.hidden = !group.querySelector('[data-lex-item]:not([hidden])');
+      }
+      lexEmpty.hidden = shown > 0 || lexItems.length === 0;
+    };
+
+    lexInput.addEventListener('input', filterLex);
+    document.querySelector('[data-lex-clear]').addEventListener('click', () => {
+      lexInput.value = '';
+      filterLex();
+      lexInput.focus();
+    });
+  </script>
+</Base>

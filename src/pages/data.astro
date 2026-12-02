@@ -1,0 +1,339 @@
+---
+import { getCollection } from 'astro:content';
+import Pips from '../components/Pips.astro';
+import { ORDERS, orderOf } from '../data/orders';
+import Base from '../layouts/Base.astro';
+import { parseEntry } from '../lib/entry';
+import { buildDataSchema } from '../lib/schema';
+import { RARITY, SITE, TREND, pad, url } from '../lib/site';
+
+const jobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no);
+const rows = jobs.map((job) => {
+  const entry = parseEntry(job.body ?? '', job.id);
+  const status = job.data.status;
+  let statusGroup: 'coded' | 'new' | 'sub' | 'uncoded' = 'coded';
+  if (/未定名/.test(status)) statusGroup = 'uncoded';
+  else if (/202[4-6].*新职业|新职业/.test(status) || /4-13-|2-02-/.test(status) && /规划员|巡救员/.test(job.data.name))
+    statusGroup = 'new';
+  else if (/未单列|方向|工种|专项/.test(status)) statusGroup = 'sub';
+
+  return {
+    job,
+    order: orderOf(job.data.order),
+    sourceCount: entry.sources.length,
+    lexiconCount: entry.lexicon.length,
+    statusGroup,
+  };
+});
+
+const totalSources = rows.reduce((s, r) => s + r.sourceCount, 0);
+const totalLexicon = rows.reduce((s, r) => s + r.lexiconCount, 0);
+const rarityDist = [5, 4, 3, 2, 1].map((level) => ({
+  level,
+  count: rows.filter((r) => r.job.data.rarity === level).length,
+}));
+const trendDist = (['up', 'flat', 'down'] as const).map((t) => ({
+  key: t,
+  count: rows.filter((r) => r.job.data.trend === t).length,
+}));
+const codedCount = rows.filter((r) => !/未定名|未单列/.test(r.job.data.status)).length;
+const uncodedCount = rows.length - codedCount;
+
+// 几份可以直接引用的名单：都按事实字段筛，不按编者的主观评分排
+const lists = [
+  {
+    id: 'under-100',
+    title: '全国不足百人的职业',
+    note: '稀有度五档里最高的一档。人数口径见各条目的“种群数量”。',
+    items: rows.filter((r) => r.job.data.rarity === 5).map((r) => ({ job: r.job, text: r.job.data.population })),
+  },
+  {
+    id: 'shrinking',
+    title: '人数在减少的职业',
+    note: '多半是被自动化、新技术或新规定替代。',
+    items: rows.filter((r) => r.job.data.trend === 'down').map((r) => ({ job: r.job, text: r.job.data.trendNote })),
+  },
+  {
+    id: 'growing',
+    title: '人数在增加的职业',
+    note: '需求在涨，或者刚刚有了正式的职业名。',
+    items: rows.filter((r) => r.job.data.trend === 'up').map((r) => ({ job: r.job, text: r.job.data.trendNote })),
+  },
+  {
+    id: 'unlisted',
+    title: '《职业分类大典》里查不到的职业',
+    note: '大典里没有它的名字，行内人照样靠它吃饭。',
+    items: rows.filter((r) => /未定名/.test(r.job.data.status)).map((r) => ({ job: r.job, text: r.job.data.status })),
+  },
+].filter((list) => list.items.length > 0);
+
+const jsonLd = buildDataSchema(rows.length, totalSources, Astro.site);
+---
+
+<Base
+  title="全景数据与《职业分类大典》编码对照"
+  description={`${rows.length} 种小众职业摆在一张表里：从业规模、稀有度、人数趋势、收入参考，以及它们在《中华人民共和国职业分类大典》里的名称和编码。`}
+  section="data"
+  jsonLd={jsonLd}
+>
+  <div class="hub">
+    <nav class="crumbs" aria-label="位置">
+      <a href={url('/')}>图鉴</a>
+      <span aria-hidden="true">/</span>
+      <span>全景数据与职业分类对照</span>
+    </nav>
+
+    <header class="hub-head">
+      <p class="kicker">Panorama &amp; Official Classification</p>
+      <h1>全景数据与大典编码</h1>
+      <p class="lede">
+        把图鉴收录的 {rows.length} 种职业摊在一张桌面上：多少种写进了《中华人民共和国职业分类大典》，多少种人数不足百人，哪些正在扩编，哪些正在退场。
+      </p>
+      <dl class="tally">
+        <div><dt>收录物种</dt><dd>{rows.length}<small>种</small></dd></div>
+        <div><dt>大典单列/归类</dt><dd>{codedCount}<small>种</small></dd></div>
+        <div><dt>大典未单列</dt><dd>{uncodedCount}<small>种</small></dd></div>
+        <div><dt>行业行话</dt><dd>{totalLexicon}<small>条</small></dd></div>
+        <div><dt>资料来源</dt><dd>{totalSources}<small>条</small></dd></div>
+      </dl>
+    </header>
+
+    <section class="stat-panels" aria-label="分布概览">
+      <div class="stat-panel">
+        <h2><small>Rarity Distribution</small>稀有度量级分布</h2>
+        <div class="bar-list">
+          {
+            rarityDist.map(({ level, count }) => {
+              const pct = Math.round((count / rows.length) * 100);
+              return (
+                <div class="bar-row">
+                  <div class="bar-label">
+                    <Pips value={level} label="稀有度" />
+                    <b>{RARITY[level].label}</b>
+                    <small>{RARITY[level].range}</small>
+                  </div>
+                  <div class="bar-track" aria-hidden="true">
+                    <span class="bar-fill" style={`width:${Math.max(pct, 4)}%`} />
+                  </div>
+                  <span class="bar-num">{count} 种</span>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <div class="stat-panel">
+        <h2><small>Population Trend &amp; Status</small>种群趋势与法定地位</h2>
+        <div class="bar-list">
+          {
+            trendDist.map(({ key, count }) => {
+              const pct = Math.round((count / rows.length) * 100);
+              return (
+                <div class="bar-row">
+                  <div class="bar-label">
+                    <span class={`trend trend-${key}`}>{TREND[key].glyph}</span>
+                    <b>{TREND[key].label}</b>
+                  </div>
+                  <div class="bar-track" aria-hidden="true">
+                    <span class="bar-fill" style={`width:${Math.max(pct, 4)}%`} />
+                  </div>
+                  <span class="bar-num">{count} 种</span>
+                </div>
+              );
+            })
+          }
+        </div>
+        <p class="stat-note">
+          2022 年版《中华人民共和国职业分类大典》共收录 1639 个职业；2019 至 2026 年间人社部又分批发布了百余个新职业与新工种。下方总表列出了每一种职业在大典中的编码或归属。
+        </p>
+      </div>
+    </section>
+
+    <section class="hub-table-sec" id="matrix">
+      <h2><small>Master Matrix</small>{rows.length} 种小众职业检索与对照总表</h2>
+
+      <div class="data-controls">
+        <label class="search">
+          <span class="sr-only">筛选表格</span>
+          <input type="search" placeholder="筛选职业名、职业编码或栖息地……" autocomplete="off" data-table-search />
+        </label>
+        <div class="filter-bar" role="group" aria-label="按目筛选">
+          <button type="button" class="chip-btn is-active" data-order-filter="all">全部六目</button>
+          {
+            ORDERS.map((o) => (
+              <button type="button" class="chip-btn" data-order-filter={o.key} style={`--accent:${o.color}`}>
+                {o.key}
+              </button>
+            ))
+          }
+        </div>
+        <label class="sort-select">
+          <span>排序：</span>
+          <select data-table-sort>
+            <option value="no">按图鉴编号</option>
+            <option value="rarity">按稀有度（最罕见优先）</option>
+            <option value="risk">按危险度（高→低）</option>
+            <option value="barrier">按入行门槛（高→低）</option>
+            <option value="solitude">按孤独感（高→低）</option>
+            <option value="sources">按引用来源数（多→少）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table data-master-table>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>职业</th>
+              <th>分目</th>
+              <th>《职业分类大典》分类地位</th>
+              <th>全国种群口径</th>
+              <th>收入参考</th>
+              <th>稀有 / 趋势</th>
+              <th>危·孤·槛</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map(({ job, order, sourceCount }) => {
+                const { data } = job;
+                const searchBlob = [data.name, ...data.aka, data.en, data.order, data.status, data.habitat, data.population]
+                  .join(' ')
+                  .toLowerCase();
+                return (
+                  <tr
+                    data-row
+                    data-order={data.order}
+                    data-search={searchBlob}
+                    data-no={data.no}
+                    data-rarity={data.rarity}
+                    data-risk={data.stats.risk}
+                    data-barrier={data.stats.barrier}
+                    data-solitude={data.stats.solitude}
+                    data-sources={sourceCount}
+                  >
+                    <td>No. {pad(data.no)}</td>
+                    <td>
+                      <a href={url(`/jobs/${job.id}/`)}>{data.name}</a>
+                      <br />
+                      <small class="muted">{data.en}</small>
+                    </td>
+                    <td style="white-space:nowrap">
+                      <a href={url(`/orders/${order.slug}/`)} style={`--accent:${order.color}`}>
+                        {order.key}
+                      </a>
+                    </td>
+                    <td>{data.status}</td>
+                    <td>{data.population}</td>
+                    <td>{data.salary ?? '见条目正文'}</td>
+                    <td style="white-space:nowrap">
+                      <Pips value={data.rarity} label="稀有度" />{' '}
+                      <span class={`trend trend-${data.trend}`} title={TREND[data.trend].label}>
+                        {TREND[data.trend].glyph}
+                      </span>
+                    </td>
+                    <td style="white-space:nowrap;font-family:var(--font-latin)">
+                      {data.stats.risk} · {data.stats.solitude} · {data.stats.barrier}
+                    </td>
+                    <td style="white-space:nowrap;font-family:var(--font-latin)">{sourceCount}</td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="hub-lists" id="lists">
+      <h2><small>Lists</small>四份名单</h2>
+      <p class="intro">从总表里筛出来的几份名单，按事实字段筛，不按编者的主观评分排。</p>
+      <div class="cols">
+        {
+          lists.map((list) => (
+            <div id={list.id}>
+              <h3>
+                {list.title}（{list.items.length} 种）
+              </h3>
+              <p class="refs">{list.note}</p>
+              <ul class="plain-list">
+                {list.items.map(({ job, text }) => (
+                  <li>
+                    <a href={url(`/jobs/${job.id}/`)}>
+                      <b>{job.data.name}</b>
+                    </a>
+                    <br />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="open-data-sec" id="open-data">
+      <h2><small>Open Data</small>开放数据</h2>
+      <p class="intro">
+        图鉴的文字、整理出的数据和图版以 <a href={SITE.licenseUrl} rel="noopener">CC BY 4.0</a> 发布。想用程序读取，可以用下面这些地址：
+      </p>
+      <dl class="scale scale-two">
+        <div>
+          <dt><a href={url('/api/atlas.json')}>/api/atlas.json</a></dt>
+          <dd>JSON 数据集：{rows.length} 种职业的全部字段、分节文本、行话、常见追问和资料来源。</dd>
+        </div>
+        <div>
+          <dt><a href={url('/llms.txt')}>/llms.txt</a></dt>
+          <dd>给 AI 问答工具看的站点索引（格式见 llmstxt.org），每个条目链接到它的 Markdown 版本。</dd>
+        </div>
+        <div>
+          <dt><a href={url('/llms-full.txt')}>/llms-full.txt</a></dt>
+          <dd>全部条目和附录的纯文本合集，一个文件读完。</dd>
+        </div>
+        <div>
+          <dt><a href={url('/rss.xml')}>/rss.xml</a> · <a href={url('/sitemap.xml')}>/sitemap.xml</a></dt>
+          <dd>RSS 订阅和站点地图。每个条目另有 Markdown 版本，地址是条目网址去掉末尾的斜杠再加 <code>.md</code>。</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+
+  <script is:inline>
+    const searchInput = document.querySelector('[data-table-search]');
+    const orderBtns = [...document.querySelectorAll('[data-order-filter]')];
+    const sortSelect = document.querySelector('[data-table-sort]');
+    const tbody = document.querySelector('[data-master-table] tbody');
+    const allRows = [...tbody.querySelectorAll('[data-row]')];
+    let currentOrder = 'all';
+
+    const updateTable = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      for (const row of allRows) {
+        const orderOk = currentOrder === 'all' || row.dataset.order === currentOrder;
+        const textOk = !q || row.dataset.search.includes(q);
+        row.hidden = !(orderOk && textOk);
+      }
+
+      const key = sortSelect.value;
+      const sorted = [...allRows].sort((a, b) => {
+        if (key === 'no') return Number(a.dataset.no) - Number(b.dataset.no);
+        return Number(b.dataset[key]) - Number(a.dataset[key]) || Number(a.dataset.no) - Number(b.dataset.no);
+      });
+      for (const row of sorted) tbody.appendChild(row);
+    };
+
+    searchInput.addEventListener('input', updateTable);
+    sortSelect.addEventListener('change', updateTable);
+    for (const btn of orderBtns) {
+      btn.addEventListener('click', () => {
+        currentOrder = btn.dataset.orderFilter;
+        for (const b of orderBtns) b.classList.toggle('is-active', b === btn);
+        updateTable();
+      });
+    }
+  </script>
+</Base>

@@ -1,4 +1,4 @@
-/** 附录页的数据：伪物种辨析、灭绝与新发现、待收录名单。核对截止 2026-11-24。 */
+/** 附录页的数据：伪物种辨析、灭绝与新发现、待收录名单。核对截止 2026-11-30。 */
 
 export interface Ref {
   title: string;
@@ -75,6 +75,53 @@ export const VERDICTS: Verdict[] = [
     stamp: '误读',
     text: '2017 年美国国家航空航天局的一则招聘，被一些媒体写成“招人保护地球不受外星人侵害”。Snopes 核查后说明，这个岗位的大部分工作是防止探测任务把地球上的生命带到别的星球上去。',
     refs: [{ title: 'Snopes（2017）', url: 'https://www.snopes.com/fact-check/nasa-planetary-protection-officer/' }],
+  },
+  {
+    name: '景区“躺吃”的孙悟空与野人',
+    stamp: '并非躺赚',
+    text: '河北邯郸太行五指山景区招人扮孙悟空，底薪每月 6000 元，上午 9 点到 12 点、下午 2 点到 6 点趴在山洞里吃游客投喂的东西、跟游客互动，约每小时换一次岗；景区主播说，有扮演者入职时 120 斤，后来涨到了 150 斤（2024）。辽宁本溪关山湖景区的“野人”演员月薪 5000 元包午饭（2024）；湖北神农架 2025 年招短期“野人”巡游，日薪 500 元，要求全程不能说话，只能靠肢体动作互动。',
+    refs: [
+      { title: '界面新闻（2024）', url: 'https://m.traveldaily.cn/article/179191/' },
+      { title: '齐鲁晚报（2024）', url: 'https://news.cqnews.net/1/detail/1260669599252086784/h5/content_1260669599252086784.html' },
+      { title: '新京报（2025）', url: 'https://m.bjnews.com.cn/detail/1749460466168723.html' },
+    ],
+  },
+  {
+    name: '瑞士小镇“发钱请你去定居”',
+    stamp: '购房补贴',
+    text: '2017 年底，瑞士瓦莱州只剩 240 多人的山区小镇阿尔宾恩通过一项住房激励方案，被传成“搬去住就发几十万元”。镇政府随后发布英文声明澄清：没有瑞士 C 类永久居留证的外国人根本无权申请；申请人须在 45 岁以下，先在当地买房或建房、投资至少 20 万瑞士法郎，住不满 10 年还要全额退还。',
+    refs: [
+      { title: '阿尔宾恩镇政府声明（2017）', url: 'https://albinen.ch/wp-content/uploads/2018/09/2017_12_12_Wohnbaufoerderung_englisch.pdf' },
+      { title: '新华网（2017）', url: 'http://www.xinhuanet.com/world/2017-11/28/c_129750304.htm' },
+    ],
+  },
+  {
+    name: '年薪三十万的“闻屁师”',
+    stamp: '移花接木',
+    text: '2012 年底，一档综艺节目带火了“年薪 30 万元、靠闻屁味判断病症”的说法。记者随后向广州多家医院核实，中医和西医都没有这个岗位，单凭排气气味也无法确诊疾病；传闻里“18–45 周岁、不吸烟不化妆、分辨 5 种单一气体”的门槛，照搬的是环保监测里嗅辨员的选拔条件（见本图鉴 No. 001）。',
+    refs: [
+      { title: '金陵晚报（2012）', url: 'http://www.xinhuanet.com/politics/2012-11/28/c_124012844.htm' },
+      { title: '羊城晚报（2012）', url: 'http://finance.people.com.cn/n/2012/1203/c1004-19770716.html' },
+    ],
+  },
+  {
+    name: '高薪“狗粮试吃员”',
+    stamp: '薪资虚传',
+    text: '“吃狗粮年薪近五十万元”出自 2015 年英国《卫报》的一篇访谈：伦敦一家宠物食品公司的菲利普·威尔斯说，品控部门的新人年薪约 2 万英镑，而 5 万英镑是给兼管新技术研发与咨询的资深技术总监开的。国内一家宠物食品企业的“新品试吃官”是养在厂区里的 100 多只猫，工程师记录它们的采食量和消化情况来调配方（2026）。',
+    refs: [
+      { title: 'The Guardian（2015）', url: 'https://www.theguardian.com/money/2015/jan/05/from-dog-food-taster-to-eel-ecologist-six-jobs-that-are-surprisingly-enjoyable' },
+      { title: '广州日报（2015）', url: 'http://finance.people.com.cn/money/n/2015/0113/c218900-26372895.html' },
+      { title: '新华网（2026）', url: 'https://www.news.cn/fortune/20260622/e8a61d83dceb41499b95d9b031fcf2ad/c.html' },
+    ],
+  },
+  {
+    name: '“一部手机声入过万”的配音兼职',
+    stamp: '培训骗局',
+    text: '社交平台上常见的“0 元学配音、在家录有声书月入过万”，被新华社记者调查揭底：免费训练营里很少讲专业技术，主要是劝人花数千到数万元买进阶课，有的学员还背上了网贷，课后承诺的“派单”却难兑现。另有人应聘网上声播兼职，被要求先转账“刷信誉值”，前后被骗走 8 万余元（2022）。',
+    refs: [
+      { title: '新华社（2022）', url: 'https://www.news.cn/politics/2022-01/11/c_1128253565.htm' },
+      { title: '北京商报（2022）', url: 'http://m.cyol.com/gb/articles/2022-07/19/content_v5n7wSl54.html' },
+    ],
   },
 ];
 
@@ -168,94 +215,9 @@ export interface Candidate {
 
 export const BACKLOG: Candidate[] = [
   {
-    name: '文物钟表修复师',
-    hook: '故宫藏钟表 1500 余件，从事修复的专业人员只有 7 人。',
-    ref: { title: '故宫博物院', url: 'https://www.dpm.org.cn/topic/party_building/good/detail/255713.html' },
-  },
-  {
-    name: '深海潜航员',
-    hook: '2013 年选拔学员时限身高：男 165–176 厘米，女 160–170 厘米。“蛟龙”号的载人舱内径只有 2.1 米，要容下三个人。',
-    ref: { title: '新华社', url: 'https://www.gov.cn/jrzg/2013-09/16/content_2489677.htm' },
-  },
-  {
-    name: '水下考古队员',
-    hook: '内地持证的水下考古队员只有 196 人（2025）。',
-    ref: { title: '中国日报双语新闻', url: 'https://news.qq.com/rain/a/20251218A06RZZ00' },
-  },
-  {
-    name: '模拟画像师',
-    hook: '一位画像师经手 1.1 万多起案件，却说“90%的案子是没法通过画像破案的”。',
-    ref: { title: '上观新闻', url: 'https://www.shobserver.cn/wx/detail.do?id=79509' },
-  },
-  {
-    name: '亚洲象监测员',
-    hook: '“我们的上班时间？得看野象的心情。”',
-    ref: { title: '新华每日电讯', url: 'http://yn.xinhuanet.com/20250814/dee2c98bbf644b0aa70e8e438dbee8f5/c.html' },
-  },
-  {
     name: '种子采集员',
     hook: '一份样本至少 2500 粒，采集量又不能超过原产地种子的 20%。',
     ref: { title: '人民日报', url: 'http://yn.people.com.cn/n2/2020/0227/c378439-33831396.html' },
-  },
-  {
-    name: '考古探工',
-    hook: '洛阳铲带上来的若是“五花土”，下边多半是墓。',
-    ref: { title: '新华每日电讯', url: 'https://cssn.cn/kgxc/kgxc_kgsb/202303/t20230328_5616519.shtml' },
-  },
-  {
-    name: '酒体设计师',
-    hook: '不吃辛辣、不化妆，连桌上的砂糖橘都不碰，怕果皮味沾手。',
-    ref: { title: '川观新闻', url: 'https://cbgc.scol.com.cn/news/7272975' },
-  },
-  {
-    name: '无人机群飞行规划员',
-    hook: '一场无人机表演，背后是一支 5 人左右的团队。',
-    ref: { title: '人民日报海外版', url: 'https://paper.people.com.cn/rmrbhwb/pc/content/202508/29/content_30100925.html' },
-  },
-  {
-    name: '遗体火化师',
-    hook: '每具遗体都要按性别、年龄、体重、死亡原因和冷藏时间定方案。',
-    ref: { title: '新京报', url: 'https://m.bjnews.com.cn/detail/164916936214969.html' },
-  },
-  {
-    name: '大熊猫野化培训师',
-    hook: '进培训圈要穿“熊猫服”，衣服上喷了熊猫粪便和尿液的提取物，用来盖住人的气味。',
-    ref: { title: '人民日报', url: 'http://www.news.cn/politics/2023-10/12/c_1129911745.htm' },
-  },
-  {
-    name: '采冰人',
-    hook: '哈尔滨冰雪大世界的冰主要从松花江里采，一个采冰期约 20 天。',
-    ref: { title: '新华社', url: 'http://www.xinhuanet.com/politics/2019-12/07/c_1125320158.htm' },
-  },
-  {
-    name: '珊瑚养护员',
-    hook: '“我的工位在海底”。三亚蜈支洲岛有一支三个人的小队，专门在海里种珊瑚。',
-    ref: { title: '人民日报', url: 'https://www.sanya.gov.cn/sanyasite/mtksy/202602/21cc9ccefa1e44e392a472de8d507854.shtml' },
-  },
-  {
-    name: '电影修复师',
-    hook: '逐帧修。十几分钟的《劳工之爱情》修了将近一年。',
-    ref: { title: '《瞭望》新闻周刊', url: 'http://lw.news.cn/2021-10/19/c_1310254662.htm' },
-  },
-  {
-    name: '烟花设计师',
-    hook: '彩排等于提前放一场，所以一般不排，改用软件模拟，让电流提前“跑”一遍。',
-    ref: { title: '现代快报', url: 'https://szb.xdplus.cn/xdkb/pc/content/202410/24/content_50498.html' },
-  },
-  {
-    name: '义眼师',
-    hook: '义眼“是一笔一笔画出来的”，眼角的粉色过渡和血丝都要画上去。',
-    ref: { title: '澎湃号·湃客', url: 'https://www.thepaper.cn/newsDetail_forward_22632466' },
-  },
-  {
-    name: '高空气象观测员',
-    hook: '西安泾河站每天 1:15、7:15、19:15 三次放探空气球，全年 365 天不能断。',
-    ref: { title: '中国气象局网站', url: 'https://www.cma.gov.cn/2011xwzx/2011xmtjj/202301/t20230123_5277593.html' },
-  },
-  {
-    name: '长城保护员',
-    hook: '全国 7481 名（2026），沿着长城一段一段地巡护。',
-    ref: { title: '中新网', url: 'https://www.chinanews.com.cn/sh/2026/11-07/10727960.shtml' },
   },
   {
     name: '鸟类环志员',
@@ -268,13 +230,103 @@ export const BACKLOG: Candidate[] = [
     ref: { title: 'How-To Geek', url: 'https://www.howtogeek.com/158134/could-you-become-a-lego-certified-professional/' },
   },
   {
-    name: '滑雪巡救员',
-    hook: '一家雪场的 51 名巡救员，每 18 分钟把主雪道巡一遍。',
-    ref: { title: '新华社', url: 'https://www.news.cn/fortune/20250420/acf1bf0cc0c54c6f91de3eb9fc228aa8/c.html' },
-  },
-  {
     name: '白蚁防治工',
     hook: '在堤坝上找蚁巢先找蘑菇：找到鸡枞菌，巢区就在它下方。',
     ref: { title: '河南省地方标准 DB41/T 1761—2024', url: 'http://www.hnsky.org.cn/upfile/202411/2024112855440377.pdf' },
+  },
+  {
+    name: '风电场叶片维修工',
+    hook: '乘吊篮升到 70 余米高空，给叶片上的细微裂缝铺玻纤布、灌环氧树脂，一台“微创手术”要做 6 个多小时。',
+    ref: { title: '人民日报', url: 'http://www.china.com.cn/txt/2026-07/20/content_118607746.shtml' },
+  },
+  {
+    name: '雪道造雪师',
+    hook: '天然雪像面粉一样散，缓坡反而滑不动；要在零下 20 多摄氏度的夜里把湿度控在 45%–60%、水温控在 0–4 摄氏度，造出能压实的大颗粒雪。',
+    ref: { title: '人民日报', url: 'http://paper.people.com.cn/rmrb/pc/content/202603/02/content_30142990.html' },
+  },
+  {
+    name: '极地科考机械师',
+    hook: '海拔超 3000 米、零下 27 摄氏度的南极冰盖上露天修雪地车，拧螺丝没法戴手套，干活还不能太猛，怕缺氧。',
+    ref: { title: '新华社', url: 'https://www.xinhuanet.com/politics/2019-01/01/c_1123934478.htm' },
+  },
+  {
+    name: '水下焊接工',
+    hook: '下水前先得拿到商业潜水执照；常在能见度极差的水里连续施焊，既要防低温和溺水，还得提防减压病。',
+    ref: { title: '新华社', url: 'https://www.xinhuanet.com/world/2019-01/10/c_1210035392.htm' },
+  },
+  {
+    name: '深井测井工',
+    hook: '把测井仪下放到几千米深的钻孔里，靠声波给漆黑高温的地层做“B 超”，油气层的探测精度能到厘米级。',
+    ref: { title: '人民日报', url: 'https://www.cas.cn/cm/202305/t20230506_4886145.shtml' },
+  },
+  {
+    name: '地质岩心编录员',
+    hook: '国家岩心库有 9 个篮球场大、6 层楼高，存着超 40 万米柱状岩心；用高精度仪器扫 1 米岩心就要 1 个小时。',
+    ref: { title: '央视新闻', url: 'http://www.xinhuanet.com/politics/2017-09/27/c_1121734071.htm' },
+  },
+  {
+    name: '洞穴测量员',
+    hook: '贵州绥阳双河洞水洞、旱洞交错，中外科考人员探了三十多年，测出 107 个洞口连通、总长 409.9 公里（2024）。',
+    ref: { title: '人民日报', url: 'https://paper.people.com.cn/rmrb/html/2024-09/09/nw.D110000renmrb_20240909_1-17.htm' },
+  },
+  {
+    name: '猛禽康复师',
+    hook: '检查前先拿大毛巾罩住猛禽头眼做“保定”，手上必须戴真皮手套：“棉手套一抓就透，根本不起作用。”',
+    ref: { title: '新京报', url: 'https://www.chinanews.com.cn/sh/2022/04-12/9726162.shtml' },
+  },
+  {
+    name: '鲸豚救护员',
+    hook: '搁浅在三亚海滩的 500 公斤领航鲸“海棠”，靠救护人员与志愿者 24 小时轮班守了 145 天才重回大海。',
+    ref: { title: '人民日报', url: 'https://paper.people.com.cn/rmrb/html/2024-06/03/nw.D110000renmrb_20240603_1-14.htm' },
+  },
+  {
+    name: '昆虫标本制作师',
+    hook: '专用昆虫针长 40 毫米，按虫体大小分 0 到 5 号；给蝴蝶展翅时镊子只能轻推前翅前缘脉，蹭掉鳞粉就会影响鉴种。',
+    ref: { title: '中科院昆明动物博物馆', url: 'http://museum.kiz.cas.cn/museum_kp/museum_kp2/museum_kp22/201202/t20120223_3444401.html' },
+  },
+  {
+    name: '植物科学画师',
+    hook: '把植株和花托、子房的解剖图按不同比例尺画在同一张纸上，同属植物的细小差别有时照片拍不出，得靠科学画定种；从业者说全国“不过十来个”（2014）。',
+    ref: { title: '中国科学报', url: 'https://news.sciencenet.cn/sbhtmlnews/2014/3/284909.shtm?log=1' },
+  },
+  {
+    name: '茶树种质资源收集员',
+    hook: '在一片橘园里认出一株叶片比硬币还小的野生独苗“小翠舌”；长沙一处资源圃就收存了 1735 份中小叶茶树种质资源。',
+    ref: { title: '农民日报', url: 'https://szb.farmer.com.cn/2023/20230322/20230322_006/20230322_006_5.htm' },
+  },
+  {
+    name: '航天育种师',
+    hook: '种子上天前要像选航天员一样做“体检”；返回地面浸种催芽期间，团队每两三个小时就得轮换观察一次。',
+    ref: { title: '人民日报海外版', url: 'https://paper.people.com.cn/rmrbhwb/pc/content/202506/24/content_30081693.html' },
+  },
+  {
+    name: '盲文点字校对员',
+    hook: '一部百万字的《红楼梦》做成盲文书有 16 册，摞起来超过 1 米高；每册都要明眼人与盲人搭档“唱校”三轮，连标点和换行都要读出来。',
+    ref: { title: '新华社', url: 'http://www.news.cn/local/20240424/285a3306821c4093ad42c15df8c79da0/c.html' },
+  },
+  {
+    name: '古琴斫琴师',
+    hook: '琴面杉木的木龄须在 300 到 700 年之间，经上百道工序、反复擦拭 60 余次天然生漆，每次上漆后要在荫房静置半月阴干，两三年才成一床琴。',
+    ref: { title: '新华网', url: 'http://js.news.cn/20250610/5b1ff5e23b54456bafe0055bc1678f04/c.html' },
+  },
+  {
+    name: '制香香艺师',
+    hook: '一枚香珠脱模后要晾晒 7 天，做中药合香还得避开“十八反十九畏”，一款成熟的香方往往要改十几次。',
+    ref: { title: '新华网', url: 'https://www.news.cn/fortune/20260924/7e8d4c31ae534da987c0cb574d23db1f/c.html' },
+  },
+  {
+    name: '竹木简牍修复师',
+    hook: '战国楚墓出土的饱水竹简残损变形，要先泡纯净水清洗，再浸无水乙醇脱水加固；荆州一处中心就修过 18 万余枚竹木简牍。',
+    ref: { title: '新华社', url: 'http://www.xinhuanet.com/20250916/c16270c3fb9541a98427388c2606d7f5/c.html' },
+  },
+  {
+    name: '具身智能机器人应用技术员',
+    hook: '机器人几秒钟完成的一个抓取动作，往往要先采集几百组数据，再清洗、标注。',
+    ref: { title: '人民日报海外版', url: 'https://www.news.cn/politics/20261123/9b56444bd18b40ed9ccc114be0263c4f/c.html' },
+  },
+  {
+    name: '宠物殡葬师',
+    hook: '上海市农业农村委答复代表建议时写明，宠物殡葬“是一个商业概念，而非法律概念”。',
+    ref: { title: '上海市农业农村委员会', url: 'https://nyncw.sh.gov.cn/jyta/rddbjy/20260601/58a4e25dcd2a4ccaa930a21160c6260b.html' },
   },
 ];

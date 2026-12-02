@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Pips from '../../components/Pips.astro';
+import SpecimenCard from '../../components/SpecimenCard.astro';
+import { ORDERS, type Order } from '../../data/orders';
+import Base from '../../layouts/Base.astro';
+import { parseEntry } from '../../lib/entry';
+import { buildOrderSchema } from '../../lib/schema';
+import { RARITY, TREND, pad, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const allJobs = (await getCollection('jobs')).sort((a, b) => a.data.no - b.data.no);
+  return ORDERS.map((order) => ({
+    params: { slug: order.slug },
+    props: {
+      order,
+      jobs: allJobs.filter((job) => job.data.order === order.key),
+    },
+  }));
+}
+
+interface Props {
+  order: Order;
+  jobs: CollectionEntry<'jobs'>[];
+}
+
+const { order, jobs } = Astro.props;
+const parsed = jobs.map((j) => parseEntry(j.body ?? '', j.id));
+const sourceCount = parsed.reduce((s, e) => s + e.sources.length, 0);
+const lexiconCount = parsed.reduce((s, e) => s + e.lexicon.length, 0);
+const codedCount = jobs.filter((j) => !/未定名|未单列/.test(j.data.status)).length;
+const jsonLd = buildOrderSchema(order, jobs, Astro.site);
+---
+
+<Base
+  title={`${order.key}（${order.latin}）：${order.tagline}`}
+  description={`${order.key}（${order.latin}）收录 ${jobs.length} 种冷门职业：${jobs.map((j) => j.data.name).join('、')}。${order.blurb}`}
+  section="orders"
+  jsonLd={jsonLd}
+>
+  <div class="hub" style={`--accent:${order.color}`}>
+    <nav class="crumbs" aria-label="位置">
+      <a href={url('/')}>图鉴</a>
+      <span aria-hidden="true">/</span>
+      <span>{order.key}</span>
+    </nav>
+
+    <header class="hub-head">
+      <div class="hub-title-row">
+        <p class="order-numeral" aria-hidden="true">{order.numeral}</p>
+        <div>
+          <p class="kicker">Order {order.numeral} · <span lang="la">{order.latin}</span></p>
+          <h1>{order.key}</h1>
+          <p class="lede">{order.tagline}</p>
+        </div>
+      </div>
+      <p class="hub-summary">{order.summary}</p>
+      <ul class="trait-list" aria-label="本目识别特征">
+        {order.traits.map((trait) => <li>{trait}</li>)}
+      </ul>
+      <dl class="tally">
+        <div><dt>本目收录</dt><dd>{jobs.length}<small>种</small></dd></div>
+        <div><dt>大典已赋码</dt><dd>{codedCount}<small>种</small></dd></div>
+        {lexiconCount > 0 && <div><dt>本目行话</dt><dd>{lexiconCount}<small>条</small></dd></div>}
+        <div><dt>资料来源</dt><dd>{sourceCount}<small>条</small></dd></div>
+      </dl>
+    </header>
+
+    <section aria-label={`${order.key}物种卡片`}>
+      <div class="grid">
+        {jobs.map((job) => <SpecimenCard job={job} />)}
+      </div>
+    </section>
+
+    <section class="hub-table-sec">
+      <h2><small>Comparison · {order.latin}</small>{order.key}物种对照表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>职业</th>
+              <th>栖息地</th>
+              <th>种群量级</th>
+              <th>分类地位</th>
+              <th>稀有度 / 趋势</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              jobs.map((job) => (
+                <tr>
+                  <td>No. {pad(job.data.no)}</td>
+                  <td>
+                    <a href={url(`/jobs/${job.id}/`)}>{job.data.name}</a>
+                    <br />
+                    <small class="muted">{job.data.en}</small>
+                  </td>
+                  <td>{job.data.habitat}</td>
+                  <td>{job.data.population}</td>
+                  <td>{job.data.status}</td>
+                  <td style="white-space:nowrap">
+                    <Pips value={job.data.rarity} label="稀有度" /> {RARITY[job.data.rarity].label}{' '}
+                    <span class={`trend trend-${job.data.trend}`} title={TREND[job.data.trend].label}>
+                      {TREND[job.data.trend].glyph}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="hub-orders" aria-label="切换其它分目">
+      <h2>全部六个分目</h2>
+      <div class="order-nav">
+        {
+          ORDERS.map((o) => (
+            <a
+              href={url(`/orders/${o.slug}/`)}
+              style={`--accent:${o.color}`}
+              aria-current={o.slug === order.slug ? 'page' : undefined}
+            >
+              <i aria-hidden="true" />
+              {o.numeral} · {o.key}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </div>
+</Base>
